@@ -1,6 +1,6 @@
 # CAD · αναλυτικό πλάνο προϊόντος και κριτήρια
 
-Αναθεώρηση εγγράφων 0.7 · 25/11/2026. Συμπληρώνει το [CAD_NEXT_STEPS](CAD_NEXT_STEPS.md), τους [κανόνες](CAD_PROJECT_INSTRUCTIONS.md) και τον [χάρτη ενσωμάτωσης](CAD_INTEGRATION_MAP.md).
+Αναθεώρηση εγγράφων 0.18 · 29/11/2026. Συμπληρώνει το [CAD_NEXT_STEPS](CAD_NEXT_STEPS.md), τους [κανόνες](CAD_PROJECT_INSTRUCTIONS.md) και τον [χάρτη ενσωμάτωσης](CAD_INTEGRATION_MAP.md).
 
 Απαιτήσεις, προτάσεις και υλοποίηση διατηρούνται χωριστά. T001 documentation-only, T002 isolated spike: επιλεγμένη υβριδική αρχιτεκτονική OCCT/build123d adapter, δικό μας document/compute/rendering layer, αναλυτικά στο [CAD_KERNEL_EVALUATION](CAD_KERNEL_EVALUATION.md). T003 isolated [document contract v1](CAD_DOCUMENT_CONTRACT.md), shaft και revisioned API. T004 isolated [worker coordinator v1](CAD_WORKER_CONTRACT.md), cache/cancellation/logical reservations. Κανένα ενσωματωμένο runtime API, native scheduler ή renderer δεν έχει υλοποιηθεί.
 
@@ -129,6 +129,8 @@ flowchart TD
 - Tests αλλαγής upstream παραμέτρου, ακύρωσης/παλιού αποτελέσματος, undo και round-trip.
 
 ### C4 — assemblies
+
+**T014 / D042 (isolated slice):** [CAD_ASSEMBLY_CONTRACT](CAD_ASSEMBLY_CONTRACT.md). Embedded part definitions, shared native feature outputs and flat rigid instances with explicit local-to-world SE(3) transforms, atomic history and geometry-key GPU instancing. No PCL integration, mates/constraint solver, nested assembly or dynamics yet. Later world/port frames, occurrence paths and pose streams must obey D036; CAD design revision is separate from simulation time.
 
 - Διακριτά definitions/instances με τοπικά frames και υποστηριζόμενα mates.
 - Βαθμοί ελευθερίας, συνέπεια περιορισμών και επεξεργασία χωρίς ανεξέλεγκτη μετατόπιση άλλων instances.

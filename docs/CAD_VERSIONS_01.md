@@ -1,6 +1,6 @@
 # CAD · εκδόσεις και κατάσταση εργασίας · μέρος 1
 
-**Ενεργή εγγραφή: CAD-S017, αναθεώρηση 0.10 (26/11/2026).** Για scope βλ. CAD_STATUS.
+**Ενεργή εγγραφή: CAD-S026, αναθεώρηση 0.18 (29/11/2026).** Για scope βλ. CAD_STATUS.
 
 ## CAD-S000 · Αρχικό πλάνο · 22/11/2026
 
@@ -190,3 +190,9 @@ T010 certified at 7341313f68bb75d688686e241d81b9e83367d128 / CI 45991092618, exa
 - T012 certified exact SHA `9bb31d9b09dc7d3178c34ee87c0c597104de4d7e`, tree `dd1f064f393b3d628d5501ed9878e23cf710b7c8`, [CI 46099782512](https://github.com/ThanosZr/power-control-lab/actions/runs/46099782512) 4/4; Playwright checkout and explicit real native/browser PASS verified.
 - New `lab-cad-0.13.0-patterns-shell` (D041), Work Mode SOL/no subagents: schema 5 exact connected linear/circular whole-body patterns, datum reflection, inward shell with native face references. Prior schema compatibility, independent DAG reuse, atomic edits, cancellation, retained custom WebGL2 outlines. Scope and review in [CAD_PATTERNS_SHELL_CONTRACT](CAD_PATTERNS_SHELL_CONTRACT.md).
 - Local native 8/8 T013 methods (136.016 s), 86/86 earlier CAD/PCL regressions (324.520 s, 94 unique Python methods total), 21/21 Node viewport/sketch/renderer, CODEMAP/API (947), relative document links 119/119, browser launch attempted but local Chromium binary absent. Exact remote HEAD and four-job CI including dedicated real browser/native test must be verified separately. Engine/runtime unchanged, no PCL integration or private inputs. Both private gates and D036 unchanged. No main/base write or automatic T014.
+
+### CAD-S026 / CAD 0.14.0 — T014 assembly document (29/11/2026)
+
+- T013 certified at exact SHA `a9b21155d1fa4f42d89155a004ccc36cd4398cd6`, tree `af1a316fcfd1312c66648e4348f6b644e25a8c2d`, [CI 46109448535](https://github.com/ThanosZr/power-control-lab/actions/runs/46109448535) 4/4, actual UI checkout SHA plus explicit native/browser PASS.
+- New `lab-cad-0.14.0-assemblies` (D042), Work Mode/SOL/no subagents: distinct assembly schema 1, existing native part schemas 1–5, shared definition/mesh IDs, independent rigid pose, atomic apply/open/undo/redo, revision/cancellation, custom retained WebGL2 instanced draws and inverse-local picking. Scope and D036/Opus/Fable review in [CAD_ASSEMBLY_CONTRACT](CAD_ASSEMBLY_CONTRACT.md).
+- Local 12/12 T014 Python, 70/70 earlier CAD Python (82 unique total), 26/26 Node, 83 incoming public source blobs matched exact Git content. Local browser executable absent; require final remote exact-SHA four-job CI including dedicated T014 actual native/browser PASS. Full PCL suite/CODEMAP/API not locally rerun. No PCL integration, private inputs, main/base change or automatic T015.

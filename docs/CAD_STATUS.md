@@ -1,12 +1,12 @@
 # CAD: active handoff
 
-Updated 2026-11-28; revision 0.17, CAD-S025. **Active T013, lab-cad-0.13.0-patterns-shell.** Isolated native connected linear/circular patterns, datum mirror, inward shell, schema-5 planar face references and retained WebGL2 boundary highlight. T012 exact `9bb31d9b09dc7d3178c34ee87c0c597104de4d7e` / [CI 46099782512](https://github.com/ThanosZr/power-control-lab/actions/runs/46099782512), completed/success 4/4, dedicated T012 native/browser PASS. Final T013 CI required on actual HEAD. No PCL integration; both private gates remain open. [Contract](CAD_PATTERNS_SHELL_CONTRACT.md).
+Updated 2026-11-29; revision 0.18, CAD-S026. **Active T014, lab-cad-0.14.0-assemblies.** Separate assembly schema 1, shared exact native part definitions, rigid instances, transactional edits and retained WebGL2 instancing. T013 exact `a9b21155d1fa4f42d89155a004ccc36cd4398cd6` / [CI 46109448535](https://github.com/ThanosZr/power-control-lab/actions/runs/46109448535), completed/success 4/4, explicit T013 native/browser PASS. Final T014 CI required on actual HEAD. No PCL integration; both private gates remain open. [Contract](CAD_ASSEMBLY_CONTRACT.md).
 
 ## Scope and pinned state
 
-- Task: CAD-T013 isolated native pattern, mirror and shell expansion (D041); SOL, Work Mode, no subagents.
+- Task: CAD-T014 isolated assembly document, instances and rigid transforms (D042); SOL, Work Mode, no subagents.
 - Repository: ThanosZr/power-control-lab.
-- Branch: lab-cad-0.13.0-patterns-shell; parent T012 `9bb31d9b09dc7d3178c34ee87c0c597104de4d7e`, tree `dd1f064f393b3d628d5501ed9878e23cf710b7c8`, exact SHA and CI 46099782512 verified from checkout log and dedicated success. Main observed read-only at `5313b9029607985183dac39165202bdfae60177e`; no main change.
+- Branch: lab-cad-0.14.0-assemblies; parent T013 `a9b21155d1fa4f42d89155a004ccc36cd4398cd6`, tree `af1a316fcfd1312c66648e4348f6b644e25a8c2d`, actual branch/run exact SHA/tree, CI 46109448535 verified from checkout log and dedicated real success. Main observed read-only at `5313b9029607985183dac39165202bdfae60177e`; no main change.
 - Approved engine source: **5.0.7**, dab82e5ff2e6da4bde09e4a38aab32edfffe6d51.
 - Keep the approved base, main and engine branches unchanged. Do not integrate CAD runtime. Isolated WebGL2 viewport using actual native mesh only; no final GPU backend selection.
 - Author and committer: Thanos Zr, 85298380+ThanosZr@users.noreply.github.com.
@@ -33,6 +33,7 @@ The canonical package consists of:
 - CAD_SWEEP_LOFT_CONTRACT and experiments/cad_t011/: schema 3, arbitrary datums, line/arc sweep, ruled/smooth loft, real T008 solve, bounded native workers, dependency references and transactional inspector; explicit scope limits.
 - CAD_EDGE_FEATURES_CONTRACT and experiments/cad_t012/: schema 4, exact fillet/chamfer, semantic extrusion edge IDs/conservative geometric references and retained native edge highlight.
 - CAD_PATTERNS_SHELL_CONTRACT and experiments/cad_t013/: schema 5, exact connected linear/circular patterns, datum mirror, inward shell, planar face references and retained boundary outlines; documented operation and complexity limits.
+- CAD_ASSEMBLY_CONTRACT and experiments/cad_t014/: separate assembly schema, native part feature document reuse, proper rigid transforms, revisioned assembly transactions, GPU instance batches and instance selection. Flat assembly; mates/motion not delivered.
 
 Update these existing Git files as the project evolves. Once their publication is verified at the remote SHA, tell the owner that repeated uploads of these public CAD docs to project attachments are unnecessary. A saved local file or chat artifact does not prove an attachment changed. Ask for a specific private file only when it is still required and absent.
 
@@ -69,6 +70,7 @@ Update these existing Git files as the project evolves. Once their publication i
 | 22dd01e235ae57c455f50110005a0ef1d9b3b5a5 | T011-A proof, rechecked by clean checkout in Work Mode; five actual OCCT tests reexecuted successfully. CI 46010285091 exact SHA in progress at observation. |
 | c7b4fe077d35d8a73c3207b3d70bd18db13fb2a4 | T011 certified CI 46018201004 (4/4, dedicated native/browser PASS). |
 | 9bb31d9b09dc7d3178c34ee87c0c597104de4d7e | T012 certified CI 46099782512 (4/4, dedicated native/browser PASS); actual checkout log and exact tree verified. |
+| a9b21155d1fa4f42d89155a004ccc36cd4398cd6 | T013 certified CI 46109448535 (4/4, dedicated T013 explicit native/browser PASS); actual branch/run/checkout SHA and tree af1a316fcfd1312c66648e4348f6b644e25a8c2d verified. |
 
 The original CAD-S007 map/baseline, S007 version entry and all five revision 0.3 planning files were recovered from earlier generated files on 2026-11-23. An older S006 checkpoint was read too. Do not request those originals again, relabel the reconstruction as recovery or add old timings to current test counts. The separate old patch remained unavailable, but is no longer needed to recover the two documents already read.
 
@@ -101,7 +103,7 @@ The full plan and map describe what existing engine infrastructure can be reused
 
 ## Next action and delivery
 
-Confirm actual T013 HEAD, four CI jobs and dedicated T013 native/browser step. Local Chromium executable unavailable, so real browser verification required in CI. Fix failures without changing PCL or earlier test scope. Both private gates mandatory before PCL integration; no main/base change. Opus/Fable backlog in CAD_PATTERNS_SHELL_CONTRACT. D036 GPU-first multiphysics/Digital Twin/Motion plan remains active. Do not open T014 until T013 is certified and owner authorizes the next stage.
+Confirm actual T014 HEAD, four CI jobs and dedicated T014 native/browser step. Local Chromium executable unavailable, so real browser verification required in CI. Fix failures without changing PCL or earlier test scope. Both private gates mandatory before PCL integration; no main/base change. Opus/Fable backlog in CAD_ASSEMBLY_CONTRACT. D036 GPU-first multiphysics/Digital Twin/Motion plan remains active. Do not open T015 until T014 is certified and owner authorizes the next stage; proposed next is bounded mates/grounded frames and DoF diagnostics.
 
 ### T007 CI correction (26/11/2026)
 
@@ -118,6 +120,10 @@ Local verification: 13/13 T011 native methods (including all five T011-A), 41/41
 
 T011 certified at exact SHA/tree above: 4/4 CI jobs and native/browser PASS recorded in checkout/job logs. D040 authorizes isolated T012 only. Local: 8/8 T012 native methods, 78/78 prior CAD/PCL regression methods, 21/21 Node checks; CODEMAP/API (947). Local Chromium binary unavailable; real browser CI required. See [CAD_EDGE_FEATURES_CONTRACT](CAD_EDGE_FEATURES_CONTRACT.md) for supported operations, reference policy, real native test/GUI procedure and review backlog. Final CI certification must refer to actual remote HEAD rather than this candidate description.
 
-## Active T013 handoff (28/11/2026)
+## Historic T013 handoff (28/11/2026)
 
 T012 certified at exact SHA/tree above / CI 46099782512 (4/4, explicit real native/browser PASS). D041 authorizes isolated T013 only. Local T013 8/8 real native Python methods in 136.016 s, 86/86 prior CAD/PCL regressions (324.520 s; 62 CAD + 24 PCL, 94 unique Python methods total), 21/21 Node viewport/sketch/edge renderer checks; CODEMAP/API (947) pass; 119 relative Markdown file targets checked, zero missing. Chromium wrapper launch fails because `/usr/lib/chromium/chromium` is missing; no local browser PASS. Dedicated real native/browser CI at the actual final SHA required. [CAD_PATTERNS_SHELL_CONTRACT](CAD_PATTERNS_SHELL_CONTRACT.md) defines the supported geometry, reference policy, exact checks and Opus/Fable backlog. D036 and both private integration gates unchanged. No automatic T014.
+
+## Active T014 handoff (29/11/2026)
+
+T013 certified at the exact SHA/tree above / CI 46109448535 (4/4, dedicated native/browser log PASS). D042 authorizes isolated T014 only. Source retrieved from exact Git blob hashes using the connected GitHub interface (D031); 83 incoming blobs matched byte-for-byte, source tree and approved protected-path tree hashes verified read-only. Local T014 native Python 12/12 (15.099 s, actual native OCCT, loopback HTTP, schema and transaction regressions), earlier isolated CAD Python 70/70 (425.624 s; total 82 unique methods), Node 26/26 (5 new and 21 previous), including structural 64-instance proof, geometry buffer retention and placement-only uploads. Actual native BlockB projection/picking locally cross-checked via pure camera path. Local Chromium wrapper launch failed because the executable is missing; no local browser claim. Full PCL suite and CODEMAP/API are CI gates, not locally rerun on the partial source checkout. The dedicated real native/browser step must pass at actual T014 SHA. [Assembly contract](CAD_ASSEMBLY_CONTRACT.md) defines limits, test procedure, D036 boundaries and Opus/Fable backlog. Both private gates remain unexecuted and mandatory before PCL integration. No main/base changes or automatic T015.
