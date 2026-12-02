@@ -96,9 +96,11 @@ def _plain(v):
 
 # ---------------------------------------------------------------- the commands, on a namespace
 def _user_names(ns):
-    """The variables of the user: not the given names, not the commands, not modules, not names with _."""
+    """The variables of the user: not the given names, not the commands, not modules, not names with _, not the names of
+    pcl.compose that the command line gives (5.1.8) while they are still those."""
+    given = ns.get('__given__') or {}
     return [k for k, v in ns.items() if not k.startswith('_') and k not in GIVEN and k not in COMMANDS
-            and not isinstance(v, types.ModuleType)]
+            and not isinstance(v, types.ModuleType) and not (k in given and given[k] is v)]
 
 
 def _size(v):
@@ -131,7 +133,13 @@ def _whos_rows(ns):
     rows = []
     for k in [g for g in GIVEN if g in ns] + sorted(_user_names(ns), key=str.lower):
         v = ns[k]
-        rows.append({'name': k, 'type': type(v).__name__, 'size': _size(v), 'value': _short(v), 'given': k in GIVEN})
+        kind = type(v).__name__
+        if kind == 'Part' and type(v).__module__ == 'pcl.compose':      # 5.1.8: a part of a circuit, with its type
+            try:
+                kind = f'Part {v.type}'
+            except Exception:     # noqa: BLE001 - a part that is no longer there
+                pass
+        rows.append({'name': k, 'type': kind, 'size': _size(v), 'value': _short(v), 'given': k in GIVEN})
     return rows
 
 
@@ -253,6 +261,11 @@ def plot_data(*args, title=None, xlabel='', ylabel=''):
         v = v.tolist() if hasattr(v, 'tolist') else v
         return [None if x is None else float(x) for x in v]
 
+    _k = sys.modules.get('pcl.compose')
+    if _k is not None and len(args) == 1:        # 5.1.8: plot(y.V.C1), plot(ys.V.C1) of pcl.compose
+        d = _k._plot_data(args[0])
+        if d is not None:
+            return d[0], d[1], xlabel or d[2], ylabel or d[3]
     if isinstance(args[0], _c.Result):
         r = args[0]
         keys = list(args[1:]) or list(r.keys)
@@ -314,8 +327,47 @@ class Console:
         self.scen = ''
         self.ns = {'__name__': '__console__', '__builtins__': builtins, 'pcl': pcl}
         self.ns.update({k: getattr(self, k) for k in COMMANDS})
+        self._compose()
         self.ns.update(names or {})
         self._hook()
+
+    def _compose(self):
+        """5.1.8 (ROADMAP §104 step 2, GUIDE §66): the circuits from code of pcl.compose, ready (R(…), gnd, sim, draw, …),
+        hidden from whos while they are still those; draw() puts the circuit on the screen of the page."""
+        try:
+            from . import compose as _k
+        except Exception:          # noqa: BLE001 - without it the command line still works
+            return
+        given = {n: getattr(_k, n) for n in _k.__all__ if n not in self.ns}
+        self.ns.update(given)
+        self.ns['__given__'] = given
+        _k._CUR = None                 # a new command line starts with no circuit of its own
+        _k._draw_hook = lambda data, name: self.page('circuit', {'project': data, 'name': name})
+
+    def _echo(self, src):
+        """The lines of what a command changed in a circuit of pcl.compose, as MATLAB writes a line without ';': the
+        names of the variables become the ids first, then one line per change and the pins left free."""
+        _k = sys.modules.get('pcl.compose')
+        if _k is None or not _k._LOG:
+            return ''
+        cirs = []
+        for c, _ in _k._LOG:
+            if c not in cirs:
+                cirs.append(c)
+        try:
+            for c in cirs:
+                c.adopt(self.ns)
+            lines = _k._echo_lines()
+            free = cirs[-1].free() if cirs else []
+        except Exception as e:      # noqa: BLE001 - the echo never hides the answer of the command
+            lines, free = [f'({e})'], []
+        finally:
+            _k._LOG.clear()
+        if src.rstrip().endswith(';'):
+            return ''
+        if free:
+            lines.append('  ελεύθεροι ακροδέκτες: ' + ', '.join(free[:12]) + (f' … ({len(free)})' if len(free) > 12 else ''))
+        return '\n'.join(lines) + '\n' if lines else ''
 
     def _hook(self):
         from . import core as _c
@@ -418,6 +470,17 @@ class Console:
         out, err = io.StringIO(), io.StringIO()
         self.shows = []
         error = ''
+        _k = sys.modules.get('pcl.compose')
+        if _k is not None:
+            _k._LOG.clear()
+        quiet = src.rstrip().endswith(';')
+        hook0 = sys.displayhook
+
+        def hook(v):                # 5.1.8: «;» at the end hides the value, as in MATLAB; a chain of >> has its echo
+            if v is None or quiet or type(v).__name__ == '_Chain':
+                return
+            hook0(v)
+        sys.displayhook = hook
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             try:
                 for c in codes:
@@ -428,9 +491,12 @@ class Console:
                 error = 'Η γραμμή εντολών δεν κλείνει με exit(): κλείσε την κάρτα, ή ανανέωσε τη σελίδα για νέο χώρο.'
             except BaseException as e:
                 error = _format(e, name)
+            finally:
+                sys.displayhook = hook0
+        echo = self._echo(src)
         if not error and src.strip():
             self.history.append(src)
-        return self._reply(out=out.getvalue(), err=err.getvalue(), error=error)
+        return self._reply(out=out.getvalue() + echo, err=err.getvalue(), error=error)
 
     def _reply(self, out='', err='', error=''):
         return {'more': False, 'out': out, 'err': err, 'error': error, 'shows': self.shows, 'whos': _whos_rows(self.ns)}

@@ -1,5 +1,5 @@
 {
- "version": "5.1.5",
+ "version": "5.1.8",
  "stable_from": "4.0",
  "experimental": {
   "pcl": [
@@ -34,7 +34,8 @@
    "pcl.equivalent.",
    "pcl.console.",
    "pcl.model.",
-   "pcl.Project.model"
+   "pcl.Project.model",
+   "pcl.compose."
   ],
   "cli": [
    "workbench",
@@ -613,6 +614,247 @@
      "**kw"
     ],
     "since": "3.18"
+   },
+   "pcl.compose.<τύπος>": {
+    "params": [
+     "*value",
+     "id",
+     "at",
+     "**params"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit": {
+    "params": [
+     "data",
+     "name"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.add": {
+    "params": [
+     "type",
+     "id",
+     "at",
+     "**params"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.adopt": {
+    "params": [
+     "names"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.check": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.connect": {
+    "params": [
+     "a",
+     "b"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.disconnect": {
+    "params": [
+     "a",
+     "b"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.draw": {
+    "params": [
+     "app"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.free": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.get": {
+    "params": [
+     "key"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.part": {
+    "params": [
+     "cid",
+     "auto"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.parts": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.remove": {
+    "params": [
+     "what"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.rename": {
+    "params": [
+     "old",
+     "new",
+     "quiet"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.set": {
+    "params": [
+     "key",
+     "value"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Circuit.sim": {
+    "params": [
+     "t_end",
+     "**kw"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Part": {
+    "params": [
+     "cir",
+     "cid",
+     "auto"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Part.info": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Part.pin": {
+    "params": [
+     "name"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Part.remove": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Pin": {
+    "params": [
+     "part",
+     "name"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Run": {
+    "params": [
+     "t",
+     "keys",
+     "ch",
+     "meta",
+     "project",
+     "measured",
+     "diag"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Runs": {
+    "params": [
+     "iterable"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave": {
+    "params": [
+     "t",
+     "y",
+     "name",
+     "label"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave.max": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave.mean": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave.min": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave.pp": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.Wave.rms": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.check": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.circuit": {
+    "params": [
+     "name"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.connect": {
+    "params": [
+     "a",
+     "b"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.current_circuit": {
+    "params": [],
+    "since": "5.1.8"
+   },
+   "pcl.compose.describe": {
+    "params": [
+     "type"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.draw": {
+    "params": [
+     "app"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.parts": {
+    "params": [
+     "group"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.plot": {
+    "params": [
+     "*args",
+     "title",
+     "xlabel",
+     "ylabel"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.remove": {
+    "params": [
+     "what"
+    ],
+    "since": "5.1.8"
+   },
+   "pcl.compose.sim": {
+    "params": [
+     "t_end",
+     "**kw"
+    ],
+    "since": "5.1.8"
    },
    "pcl.console.Console": {
     "params": [
@@ -7055,6 +7297,10 @@
    "action:close": {
     "params": [],
     "since": "3.18"
+   },
+   "action:compose": {
+    "params": [],
+    "since": "5.1.8"
    },
    "action:export": {
     "params": [],

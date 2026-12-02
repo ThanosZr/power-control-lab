@@ -1,6 +1,6 @@
 # Δημόσιο API
 
-Έκδοση 5.1.5: **σταθερό** από την 4.0: ο κανόνας παρακάτω ισχύει. Παράγεται με `python tools/api_surface.py` από τον ίδιο τον κώδικα (1052 σημεία σε 7 επιφάνειες), και ο CI ελέγχει ότι είναι ενημερωμένο (`--check`).
+Έκδοση 5.1.8: **σταθερό** από την 4.0: ο κανόνας παρακάτω ισχύει. Παράγεται με `python tools/api_surface.py` από τον ίδιο τον κώδικα (1092 σημεία σε 7 επιφάνειες), και ο CI ελέγχει ότι είναι ενημερωμένο (`--check`).
 
 ## Κανόνας για αλλαγές που σπάνε (εγκρίθηκε 10/11/2026, ισχύει από την 4.0)
 
@@ -10,13 +10,13 @@
 - **Αρχεία project:** ένα παλιό αρχείο ανοίγει πάντα (ARCHITECTURE §4). Νέα πεδία είναι προαιρετικά. Όταν χρειάζεται μετατροπή, αυξάνεται το `version` του αρχείου και η μετατροπή γίνεται στο άνοιγμα, με test. Το `version` 3 (3.18): τα σύρματα με το ίδιο όνομα είναι ένας κόμβος· ένα παλιότερο αρχείο ανοίγει ίδιο (`Bus.migrateNames`: όπου ένα όνομα ήταν ετικέτα σε δύο κόμβους, το δεύτερο γίνεται «όνομα·2»).
 - **Ο έλεγχος:** το `python tools/api_surface.py` σταματά όταν κάτι λείπει ή έχασε όρισμα. Ως την 4.0 περνούσε με `--allow-removal "λόγος"`, και η αφαίρεση γράφεται παρακάτω. Από την 4.0 μέσα στην ίδια κύρια έκδοση δεν περνά ούτε με `--allow-removal`· στην επόμενη κύρια περνά μόνο για ό,τι ήταν παρωχημένο. Ένα παρωχημένο σημείο πρέπει να υπάρχει ακόμη στον κώδικα.
 
-- **Πειραματικά (3.19):** `pcl.rms.…`, `pcl.network.Network.dynamic…`, `pcl.network.Network.dc_source…`, `pcl.network.Network.lcc…`, `pcl.lcc.…`, `pcl.insulation.…`, `pcl.surge.…`, `pcl.geo.…`, `pcl.control.…`, `pcl.workbench.…`, `pcl.wideband.…`, `pcl.powerflow.…`, `pcl.opf.…`, `pcl.ipm.…`, `pcl.backend.…`, `pcl.accel.…`, `pcl.nnstart.…`, `pcl.onnxio.…`, `pcl.netview.…`, `pcl.netfile.…`, `pcl.psse.…`, `pcl.scopf.…`, `pcl.cpf.…`, `pcl.se.…`, `pcl.harmonic.…`, `pcl.unbalanced.…`, `pcl.dcgrid.…`, `pcl.results.…`, `pcl.equivalent.…`, `pcl.console.…`, `pcl.model.…`, `pcl.Project.model…`, `workbench…`, `python -m pcl accel…`, `python -m pcl nnstart…`, `/api/console…`, `/api/accel_info…` (έλεγχος με AI §38, Control Workbench §19, η προσαρμογή wideband της 4.13, οι πυρήνες των λυτών μόνιμης κατάστασης της 4.19.1: ροή φορτίου, βέλτιστη ροή φορτίου, εσωτερικό σημείο· και της 4.19.2: τα backends των παρτίδων με τον δρόμο GPU*, το script του επιταχυντή, τα μοντέλα εκκίνησης και τα αρχεία ONNX). Καταγράφονται, αλλά μένουν έξω από τον κανόνα: αλλάζουν χωρίς `--allow-removal` (η αλλαγή γράφεται στις αφαιρέσεις). Γίνονται σταθερά όταν κλείσει το στάδιο 4 του §38 (το `pcl.wideband` όταν σταθεροποιηθούν οι επιλογές του· οι πυρήνες της 4.19.1 όταν κλείσουν τα επόμενα βήματα του ROADMAP §68 που αλλάζουν τις επιλογές τους), και η μετάβαση είναι προσθήκη. Σταθερά από την αρχή: οι μελέτες του `pcl.network.Network`, το αντικείμενο αναφοράς `pcl.report`, οι μελέτες ως δεδομένα `pcl.study` και οι δύο ενέργειες του server. Στους πίνακες: «πειρ.».
+- **Πειραματικά (3.19):** `pcl.rms.…`, `pcl.network.Network.dynamic…`, `pcl.network.Network.dc_source…`, `pcl.network.Network.lcc…`, `pcl.lcc.…`, `pcl.insulation.…`, `pcl.surge.…`, `pcl.geo.…`, `pcl.control.…`, `pcl.workbench.…`, `pcl.wideband.…`, `pcl.powerflow.…`, `pcl.opf.…`, `pcl.ipm.…`, `pcl.backend.…`, `pcl.accel.…`, `pcl.nnstart.…`, `pcl.onnxio.…`, `pcl.netview.…`, `pcl.netfile.…`, `pcl.psse.…`, `pcl.scopf.…`, `pcl.cpf.…`, `pcl.se.…`, `pcl.harmonic.…`, `pcl.unbalanced.…`, `pcl.dcgrid.…`, `pcl.results.…`, `pcl.equivalent.…`, `pcl.console.…`, `pcl.model.…`, `pcl.Project.model…`, `pcl.compose.…`, `workbench…`, `python -m pcl accel…`, `python -m pcl nnstart…`, `/api/console…`, `/api/accel_info…` (έλεγχος με AI §38, Control Workbench §19, η προσαρμογή wideband της 4.13, οι πυρήνες των λυτών μόνιμης κατάστασης της 4.19.1: ροή φορτίου, βέλτιστη ροή φορτίου, εσωτερικό σημείο· και της 4.19.2: τα backends των παρτίδων με τον δρόμο GPU*, το script του επιταχυντή, τα μοντέλα εκκίνησης και τα αρχεία ONNX). Καταγράφονται, αλλά μένουν έξω από τον κανόνα: αλλάζουν χωρίς `--allow-removal` (η αλλαγή γράφεται στις αφαιρέσεις). Γίνονται σταθερά όταν κλείσει το στάδιο 4 του §38 (το `pcl.wideband` όταν σταθεροποιηθούν οι επιλογές του· οι πυρήνες της 4.19.1 όταν κλείσουν τα επόμενα βήματα του ROADMAP §68 που αλλάζουν τις επιλογές τους), και η μετάβαση είναι προσθήκη. Σταθερά από την αρχή: οι μελέτες του `pcl.network.Network`, το αντικείμενο αναφοράς `pcl.report`, οι μελέτες ως δεδομένα `pcl.study` και οι δύο ενέργειες του server. Στους πίνακες: «πειρ.».
 
 Στους πίνακες, «Από» είναι η έκδοση της πρώτης καταγραφής: η 3.18 για ό,τι υπήρχε ήδη.
 
 ## Παρωχημένα
 
-Κανένα στην 5.1.5.
+Κανένα στην 5.1.8.
 
 ## Σημεία επέκτασης (3.19, 4.0): πώς μεγαλώνουν στην 4.x χωρίς να σπάσει τίποτα
 
@@ -39,7 +39,7 @@
 
 ## Πακέτο Python `pcl`
 
-781 σημεία.
+820 σημεία.
 
 | Σημείο | Ορίσματα | Από |
 |---|---|---|
@@ -122,6 +122,45 @@
 | `pcl.backend.rule` | `rows` | 4.19.2 · πειρ. |
 | `pcl.backend.status` | — | 5.0.10 · πειρ. |
 | `pcl.bifurcation` | `param`, `values`, `**kw` | 3.18 |
+| `pcl.compose.<τύπος>` | `*value`, `id`, `at`, `**params` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit` | `data`, `name` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.add` | `type`, `id`, `at`, `**params` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.adopt` | `names` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.check` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.connect` | `a`, `b` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.disconnect` | `a`, `b` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.draw` | `app` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.free` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.get` | `key` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.part` | `cid`, `auto` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.parts` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.remove` | `what` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.rename` | `old`, `new`, `quiet` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.set` | `key`, `value` | 5.1.8 · πειρ. |
+| `pcl.compose.Circuit.sim` | `t_end`, `**kw` | 5.1.8 · πειρ. |
+| `pcl.compose.Part` | `cir`, `cid`, `auto` | 5.1.8 · πειρ. |
+| `pcl.compose.Part.info` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Part.pin` | `name` | 5.1.8 · πειρ. |
+| `pcl.compose.Part.remove` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Pin` | `part`, `name` | 5.1.8 · πειρ. |
+| `pcl.compose.Run` | `t`, `keys`, `ch`, `meta`, `project`, `measured`, `diag` | 5.1.8 · πειρ. |
+| `pcl.compose.Runs` | `iterable` | 5.1.8 · πειρ. |
+| `pcl.compose.Wave` | `t`, `y`, `name`, `label` | 5.1.8 · πειρ. |
+| `pcl.compose.Wave.max` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Wave.mean` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Wave.min` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Wave.pp` | — | 5.1.8 · πειρ. |
+| `pcl.compose.Wave.rms` | — | 5.1.8 · πειρ. |
+| `pcl.compose.check` | — | 5.1.8 · πειρ. |
+| `pcl.compose.circuit` | `name` | 5.1.8 · πειρ. |
+| `pcl.compose.connect` | `a`, `b` | 5.1.8 · πειρ. |
+| `pcl.compose.current_circuit` | — | 5.1.8 · πειρ. |
+| `pcl.compose.describe` | `type` | 5.1.8 · πειρ. |
+| `pcl.compose.draw` | `app` | 5.1.8 · πειρ. |
+| `pcl.compose.parts` | `group` | 5.1.8 · πειρ. |
+| `pcl.compose.plot` | `*args`, `title`, `xlabel`, `ylabel` | 5.1.8 · πειρ. |
+| `pcl.compose.remove` | `what` | 5.1.8 · πειρ. |
+| `pcl.compose.sim` | `t_end`, `**kw` | 5.1.8 · πειρ. |
 | `pcl.console.Console` | `page`, `names` | 5.0.8 · πειρ. |
 | `pcl.console.Console.block` | `src` | 5.0.8 · πειρ. |
 | `pcl.console.Console.clc` | — | 5.0.8 · πειρ. |
@@ -975,7 +1014,7 @@
 
 ## Αιτήματα σεναρίων (`web/studio/scenario.js`)
 
-15 σημεία.
+16 σημεία.
 
 | Σημείο | Ορίσματα | Από |
 |---|---|---|
@@ -983,6 +1022,7 @@
 | `action:bifurcation` | — | 3.18 |
 | `action:channels` | — | 3.18 |
 | `action:close` | — | 3.18 |
+| `action:compose` | — | 5.1.8 |
 | `action:export` | — | 3.18 |
 | `action:machines` | — | 4.7 |
 | `action:model` | — | 5.0.11 |

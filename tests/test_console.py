@@ -163,7 +163,10 @@ class Semantics(unittest.TestCase):
 
     def test_the_namespace_holds_only_what_it_is_given(self):
         c = PC.Console()
-        self.assertEqual(sorted(k for k in c.ns if not k.startswith('__')), sorted(('pcl',) + PC.COMMANDS))
+        # 5.1.8: and the names of pcl.compose (R(…), gnd, sim, draw, …), given and kept in __given__ (hidden from whos)
+        given = tuple(c.ns.get('__given__', {}))
+        self.assertIn('sim', given)
+        self.assertEqual(sorted(k for k in c.ns if not k.startswith('__')), sorted(('pcl',) + PC.COMMANDS + given))
         self.assertNotIn('os', c.ns)
         self.assertNotIn('sys', c.ns)
 

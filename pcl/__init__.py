@@ -8,7 +8,7 @@ __all__ = ['BifurcationResult', 'PclError', 'bifurcation', 'Plot', 'Project', 'R
 
 def __getattr__(name):
     # pcl.link and pcl.impulse on first use (3.15): the app's Python worker loads only the modules it needs (4.2: network)
-    if name in ('link', 'impulse', 'plotting', 'network'):
+    if name in ('link', 'impulse', 'plotting', 'network', 'compose'):      # 5.1.8: pcl.compose, circuits from code
         import importlib
         return importlib.import_module(f'{__name__}.{name}')
     raise AttributeError(name)

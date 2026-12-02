@@ -469,7 +469,7 @@ class ApiSurface(unittest.TestCase):
         self.assertEqual(self.now['pcl']['pcl.lcc.consts']['params'], ['e', 'Ur', 'Ui', 'n'])
         self.assertEqual(self.now['pcl']['pcl.network.Network.dynamic']['params'][-1], 'modes')
         self.assertEqual(self.now['pcl']['pcl.network.Network.acdc_flow']['params'], ['method', 'tol', 'max_iter', 'flat', 'q_limits', 'limits'])
-        self.assertEqual(sum(len(v) for v in self.now.values()), 1052)
+        self.assertGreaterEqual(sum(len(v) for v in self.now.values()), 1052)                  # (1092 from 5.1.8)
 
     def test_the_surface_of_5_1_7(self):
         """5.1.7: the LCC link as a part of the drawing and in the card «Δυναμική RMS» (ROADMAP §101 step 2): no new points; the
@@ -481,7 +481,19 @@ class ApiSurface(unittest.TestCase):
         self.assertIn('FILT3', model.TYPES)
         self.assertEqual(self.now['pcl']['pcl.network.Network.dynamic']['params'][-1], 'modes')
         self.assertEqual(self.now['pcl']['pcl.network.Network.acdc_flow']['params'], ['method', 'tol', 'max_iter', 'flat', 'q_limits', 'limits'])
-        self.assertEqual(sum(len(v) for v in self.now.values()), 1052)
+        self.assertGreaterEqual(sum(len(v) for v in self.now.values()), 1052)                  # (1092 from 5.1.8)
+
+    def test_the_surface_of_5_1_8(self):
+        """5.1.8: circuits from code (ROADMAP §104 step 2): pcl.compose, experimental: the Circuit (a pcl.Project with add,
+        connect, disconnect, remove, set, get, check, free, part, parts, rename, adopt, sim, draw), Part, Pin, Wave, Run, Runs,
+        the commands (circuit, current_circuit, sim, draw, check, connect, remove, parts, describe, plot) and one point for the
+        constructors of every type of part (R(…), VDC(…)): 40 new points, none removed."""
+        for k in ('pcl.compose.Circuit.add', 'pcl.compose.Circuit.connect', 'pcl.compose.Circuit.remove', 'pcl.compose.sim', 'pcl.compose.<τύπος>'):
+            self.assertIn(k, self.now['pcl'])
+            self.assertTrue(api_surface.experimental('pcl', k))
+        self.assertEqual(self.now['pcl']['pcl.compose.Circuit.add']['params'], ['type', 'id', 'at', '**params'])
+        self.assertEqual(self.now['pcl']['pcl.compose.<τύπος>']['params'], ['*value', 'id', 'at', '**params'])
+        self.assertEqual(sum(len(v) for v in self.now.values()), 1092)
 
     def test_the_surface_of_4_19_5(self):
         # one setting of the solver more in the file format: the end of a piece of run() on the event that lies within eps after it

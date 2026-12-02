@@ -9,9 +9,12 @@
 |---|---:|
 | `web/studio/addon_client.js` | 30 |
 | `web/studio/addons.js` | 116 |
-| `web/studio/app.js` | 3975 |
+| `web/studio/app.js` | 4015 |
 | `web/studio/bus.js` | 197 |
-| `web/studio/console.js` | 151 |
+| `web/studio/catalog.js` | 107 |
+| `web/studio/catalog_text.js` | 163 |
+| `web/studio/compose.js` | 217 |
+| `web/studio/console.js` | 154 |
 | `web/studio/console_worker.js` | 56 |
 | `web/studio/ctlwin.js` | 78 |
 | `web/studio/dock.js` | 430 |
@@ -39,8 +42,8 @@
 | `web/studio/pool.js` | 29 |
 | `web/studio/pyrt.js` | 87 |
 | `web/studio/recview.js` | 84 |
-| `web/studio/scenario.js` | 193 |
-| `web/studio/scenario_worker.js` | 122 |
+| `web/studio/scenario.js` | 195 |
+| `web/studio/scenario_worker.js` | 127 |
 | `web/studio/scope.js` | 380 |
 | `web/studio/screen.js` | 23 |
 | `web/studio/sim_worker.js` | 17 |
@@ -60,7 +63,7 @@
 | `web/studio/watch.js` | 338 |
 | `web/studio/winframe.js` | 103 |
 | `pcl/runner.js` | 27 |
-| `run.py` | 402 |
+| `run.py` | 408 |
 | `engine/__init__.py` | 1 |
 | `engine/addons.py` | 322 |
 | `engine/analysis.py` | 307 |
@@ -87,7 +90,8 @@
 | `pcl/__main__.py` | 413 |
 | `pcl/accel.py` | 202 |
 | `pcl/backend.py` | 280 |
-| `pcl/console.py` | 700 |
+| `pcl/compose.py` | 784 |
+| `pcl/console.py` | 766 |
 | `pcl/control.py` | 953 |
 | `pcl/core.py` | 1461 |
 | `pcl/cpf.py` | 561 |
@@ -112,6 +116,7 @@
 | `pcl/nnstart.py` | 388 |
 | `pcl/onnxio.py` | 355 |
 | `pcl/opf.py` | 515 |
+| `pcl/partlist.py` | 125 |
 | `pcl/plotting.py` | 340 |
 | `pcl/powerflow.py` | 1203 |
 | `pcl/psse.py` | 433 |
@@ -130,7 +135,7 @@
 | `tests/test_addons.py` | 258 |
 | `tests/test_advanced.py` | 120 |
 | `tests/test_api.py` | 73 |
-| `tests/test_api_surface.py` | 608 |
+| `tests/test_api_surface.py` | 620 |
 | `tests/test_appwin.py` | 122 |
 | `tests/test_arc.py` | 189 |
 | `tests/test_b4.py` | 300 |
@@ -142,7 +147,9 @@
 | `tests/test_boundary.py` | 50 |
 | `tests/test_build_exe.py` | 144 |
 | `tests/test_bus.py` | 145 |
-| `tests/test_console.py` | 343 |
+| `tests/test_catalog.py` | 129 |
+| `tests/test_compose.py` | 225 |
+| `tests/test_console.py` | 346 |
 | `tests/test_control.py` | 213 |
 | `tests/test_cp_modal.py` | 102 |
 | `tests/test_cpf.py` | 401 |
@@ -167,7 +174,7 @@
 | `tests/test_gfm4.py` | 153 |
 | `tests/test_gfm5.py` | 179 |
 | `tests/test_gis.py` | 183 |
-| `tests/test_guide.py` | 545 |
+| `tests/test_guide.py` | 562 |
 | `tests/test_harmonic.py` | 312 |
 | `tests/test_impl.py` | 138 |
 | `tests/test_impulse_tools.py` | 150 |
@@ -323,12 +330,12 @@
 | `tests/ui/editor_interactions.js` | 45 |
 | `tests/ui/ev_flow.js` | 112 |
 | `tests/ui/facts_flow.js` | 93 |
-| `tests/ui/features_flow.js` | 461 |
+| `tests/ui/features_flow.js` | 476 |
 | `tests/ui/gis_flow.js` | 80 |
 | `tests/ui/line_flow.js` | 166 |
 | `tests/ui/live_flow.js` | 41 |
 | `tests/ui/perf_flow.js` | 68 |
-| `tests/ui/scenario_flow.js` | 92 |
+| `tests/ui/scenario_flow.js` | 103 |
 | `tests/ui/scope_flow.js` | 198 |
 | `tests/ui/speed_flow.js` | 104 |
 | `tests/ui/step_flow.js` | 91 |
@@ -769,348 +776,351 @@
 | 1004 | function | `focusComp` |
 | 1005 | function | `togglePin` |
 | 1008 | function | `renderProps` |
-| 1017 | function | `propsComp` |
-| 1018 | const fn | `secOf` |
-| 1020 | const fn | `exprV` |
-| 1021 | const fn | `inpB` |
-| 1022 | const fn | `row` |
-| 1028 | const fn | `wired` |
-| 1042 | function | `propsJunc` |
-| 1044 | function | `propsWire` |
-| 1050 | function | `propsMulti` |
-| 1053 | function | `propsCircuit` |
-| 1065 | const fn | `opt` |
-| 1075 | const fn | `sv` |
-| 1111 | const fn | `chk` |
-| 1128 | function | `dmModel` |
-| 1129 | function | `dmKey` |
-| 1132 | function | `dmSection` |
-| 1136 | function | `dmHTML` |
-| 1143 | const fn | `sel` |
-| 1163 | function | `bindDm` |
-| 1168 | function | `dmLabels` |
-| 1178 | function | `dmRun` |
-| 1182 | function | `dmAct` |
-| 1203 | function | `rmsEvents` |
-| 1211 | function | `rmsChart` |
-| 1220 | function | `rmsRender` |
-| 1228 | const fn | `num` |
-| 1229 | const fn | `ctl` |
-| 1230 | const fn | `cvw` |
-| 1254 | const fn | `lkl` |
-| 1257 | const fn | `leg` |
-| 1277 | const fn | `col` |
-| 1290 | function | `rmsModes` |
-| 1292 | const fn | `grp` |
-| 1293 | const fn | `w` |
-| 1296 | function | `rmsRun` |
-| 1301 | function | `rmsReport` |
-| 1302 | function | `bindProps` |
-| 1339 | function | `diagItems` |
-| 1348 | function | `renderDiag` |
-| 1359 | function | `openDiag` |
-| 1360 | function | `flashComp` |
-| 1368 | function | `stepAdvice` |
-| 1380 | function | `stepAdviceShow` |
-| 1381 | function | `scheduleStepCheck` |
-| 1382 | function | `runStepCheck` |
-| 1383 | const fn | `inPage` |
-| 1390 | function | `syncStepMode` |
-| 1452 | function | `scenSetCode` |
-| 1453 | function | `scenState` |
-| 1454 | function | `scenTab` |
-| 1455 | function | `scenOut` |
-| 1456 | function | `scenWorker` |
-| 1458 | function | `scenRun` |
-| 1466 | function | `scenStop` |
-| 1467 | function | `scenDone` |
-| 1469 | function | `scenMsg` |
-| 1484 | function | `scenBatch` |
-| 1489 | function | `scenEval` |
-| 1492 | function | `addonDock` |
-| 1499 | function | `renderAddons` |
-| 1500 | const fn | `vsel` |
-| 1514 | function | `knockToast` |
-| 1517 | function | `initAddons` |
-| 1524 | function | `scenBatchWrite` |
-| 1527 | function | `renderScenFiles` |
-| 1530 | const fn | `scenNum` |
-| 1531 | function | `scenTable` |
-| 1532 | function | `scenShow` |
-| 1545 | function | `scenTicks` |
-| 1546 | function | `scenPlot` |
-| 1550 | const fn | `thin` |
-| 1557 | const fn | `dig` |
-| 1571 | function | `cmdShow` |
-| 1581 | function | `cmdScope` |
-| 1583 | function | `initConsole` |
-| 1585 | function | `initScenarios` |
-| 1592 | function | `liveApply` |
-| 1595 | function | `closeMenu` |
-| 1596 | function | `openMenu` |
-| 1626 | const fn | `PS_WORD` |
-| 1628 | const fn | `psSym` |
-| 1629 | function | `pinScopeOf` |
-| 1632 | const fn | `word` |
-| 1645 | const fn | `side` |
-| 1647 | const fn | `inScope` |
-| 1649 | function | `liveVal` |
-| 1651 | function | `scopeToggle` |
-| 1653 | function | `openScopeSub` |
-| 1665 | function | `pinScopeHtml` |
-| 1666 | const fn | `chip` |
-| 1667 | const fn | `pin` |
-| 1669 | const fn | `col` |
-| 1677 | function | `pinScopeTick` |
-| 1683 | function | `openPinScope` |
-| 1697 | function | `closePinScope` |
-| 1701 | function | `updateHover` |
-| 1719 | const fn | `atTop` |
-| 1720 | function | `topDoc` |
-| 1721 | function | `defsOf` |
-| 1722 | const fn | `pid` |
-| 1723 | function | `fullDoc` |
-| 1725 | function | `commitView` |
-| 1727 | function | `viewDiag` |
-| 1728 | const fn | `rel` |
-| 1731 | function | `compAt` |
-| 1736 | function | `allComps` |
-| 1737 | const fn | `walk` |
-| 1743 | function | `partDef` |
-| 1745 | function | `pdefaults` |
-| 1746 | function | `subParams` |
-| 1748 | function | `placeOk` |
-| 1750 | function | `renameChannels` |
-| 1752 | function | `levelDoc` |
-| 1753 | function | `applyLevel` |
-| 1754 | function | `groupSel` |
-| 1759 | function | `expandSub` |
-| 1763 | function | `libToSub` |
-| 1765 | function | `uniqueSub` |
-| 1766 | function | `subMenu` |
-| 1770 | function | `enterSub` |
-| 1776 | function | `leaveSub` |
-| 1782 | function | `renderCrumbs` |
-| 1790 | function | `curDef` |
-| 1791 | function | `publicOf` |
-| 1792 | function | `togglePublic` |
-| 1800 | function | `propsSub` |
-| 1808 | function | `bindSub` |
-| 1816 | function | `propsDef` |
-| 1831 | function | `bindDef` |
-| 1847 | function | `exportDef` |
-| 1849 | function | `importDefs` |
-| 1860 | function | `palLoad` |
-| 1861 | function | `palSave` |
-| 1862 | function | `palRecent` |
-| 1863 | function | `palItem` |
-| 1867 | function | `renderPalette` |
-| 1875 | const fn | `isOpen` |
-| 1889 | function | `tutorial` |
-| 1892 | function | `circuitSig` |
-| 1902 | function | `tutorialRef` |
-| 1903 | function | `theoryValidity` |
-| 1909 | function | `staleBanner` |
-| 1912 | function | `bindRestore` |
-| 1913 | function | `loadTutorial` |
-| 1921 | function | `migrateFile` |
-| 1924 | function | `applyProject` |
-| 1935 | function | `renderTutorial` |
-| 1945 | function | `gallery` |
-| 1951 | function | `api` |
-| 1952 | function | `paramsOf` |
-| 1955 | function | `avgOver` |
-| 1958 | function | `simValue` |
-| 1964 | function | `lastPP` |
-| 1966 | function | `runTheory` |
-| 1979 | function | `cmpRows` |
-| 1980 | function | `stepsHTML` |
-| 1981 | function | `renderTheory` |
-| 2013 | function | `rippleDev` |
-| 2015 | function | `periodAvgAt` |
-| 2017 | function | `samplingTheory` |
-| 2026 | const fn | `lastAt` |
-| 2048 | function | `polyTheory` |
-| 2055 | const fn | `frac` |
-| 2084 | function | `lastPeriods` |
-| 2085 | function | `evalOrderHTML` |
-| 2094 | function | `genScTheory` |
-| 2096 | const fn | `Iac` |
-| 2104 | function | `shaftModes` |
-| 2111 | function | `fbmTheory` |
-| 2119 | function | `ieee9Theory` |
-| 2127 | function | `twoAreaTheory` |
-| 2137 | function | `ieee9EqTheory` |
-| 2149 | function | `schedNow` |
-| 2151 | function | `fundOf` |
-| 2157 | function | `ssscNet3` |
-| 2158 | const fn | `c` |
-| 2161 | const fn | `ser` |
-| 2162 | const fn | `ln` |
-| 2170 | function | `ssscTheory` |
-| 2205 | function | `ccscTheory` |
-| 2210 | const fn | `cm` |
-| 2212 | const fn | `dev` |
-| 2215 | const fn | `lineI` |
-| 2236 | function | `ieee9ssscTheory` |
-| 2251 | function | `hvdcTheory` |
-| 2276 | function | `gfmIslandDvoc` |
-| 2289 | function | `gfmTheory` |
-| 2331 | function | `ieee9GfmTheory` |
-| 2350 | function | `hvdcGfmTheory` |
-| 2363 | function | `lccTheory` |
-| 2364 | const fn | `st` |
-| 2370 | const fn | `g` |
-| 2382 | function | `wbModelHTML` |
-| 2390 | function | `cableXbTheory` |
-| 2391 | const fn | `rms` |
-| 2392 | const fn | `pk` |
-| 2404 | const fn | `v` |
-| 2409 | function | `lineFdTheory` |
-| 2410 | const fn | `lab` |
-| 2418 | const fn | `pk` |
-| 2425 | function | `trvAfterZero` |
-| 2431 | function | `trvSvg` |
-| 2433 | const fn | `path` |
-| 2440 | function | `trvTerminalTheory` |
-| 2453 | function | `trvSlfTheory` |
-| 2473 | function | `lightningTheory` |
-| 2475 | const fn | `pk` |
-| 2496 | function | `gisPeaks` |
-| 2497 | function | `atT` |
-| 2499 | function | `gisPath` |
-| 2503 | function | `gis765Theory` |
-| 2514 | function | `gisVftoTheory` |
-| 2523 | function | `dsRestrikeTheory` |
-| 2538 | function | `inscoHTML` |
-| 2549 | function | `inscoAct` |
-| 2554 | function | `inscoTheory` |
-| 2560 | function | `netFaultTheory` |
-| 2579 | function | `inrushTheory` |
-| 2593 | function | `busDqTheory` |
-| 2601 | function | `subLegsTheory` |
-| 2613 | function | `currentCtlTheory` |
-| 2620 | const fn | `R` |
-| 2623 | const fn | `over` |
-| 2633 | const fn | `row` |
-| 2644 | function | `voltageCtlTheory` |
-| 2651 | const fn | `dev` |
-| 2672 | function | `blocksTheory` |
-| 2687 | function | `pcmTheory` |
-| 2713 | function | `codeTheory` |
-| 2723 | function | `eisTheory` |
-| 2725 | const fn | `ser` |
-| 2738 | function | `imSteady` |
-| 2741 | function | `imPar` |
-| 2742 | function | `phaseRms` |
-| 2743 | function | `vfTheory` |
-| 2756 | function | `focTheory` |
-| 2773 | function | `synTheory` |
-| 2792 | const fn | `need` |
-| 2812 | function | `pmTheory` |
-| 2814 | const fn | `mtpa` |
-| 2830 | function | `srmTheory` |
-| 2845 | const fn | `curve` |
-| 2856 | function | `lgTheory` |
-| 2867 | const fn | `cr` |
-| 2874 | function | `chaosTheory` |
-| 2889 | function | `nnCycles` |
-| 2892 | function | `genCtlTheory` |
-| 2905 | function | `evTheory` |
-| 2919 | function | `nnTheory` |
-| 2936 | function | `nnGuiCode` |
-| 2942 | function | `runNNCompare` |
-| 2950 | function | `dcDriveTheory` |
-| 2951 | const fn | `per` |
-| 2952 | const fn | `cross` |
-| 2982 | function | `twModel` |
-| 2985 | const fn | `g` |
-| 2988 | function | `twLattice` |
-| 2995 | const fn | `marks` |
-| 2998 | function | `twTheory` |
-| 3006 | const fn | `at` |
-| 3023 | function | `arTheory` |
-| 3043 | function | `impulseMeasure` |
-| 3045 | const fn | `cross` |
-| 3048 | function | `marxTheory` |
-| 3066 | function | `chopModel` |
-| 3069 | const fn | `f` |
-| 3072 | function | `chopTheory` |
-| 3086 | function | `cmp3` |
-| 3090 | function | `hvExact` |
-| 3091 | function | `hv153Theory` |
-| 3117 | function | `besI1e` |
-| 3119 | function | `heaviside` |
-| 3121 | function | `lossTheory` |
-| 3140 | function | `vtBreak` |
-| 3141 | function | `vtTheory` |
-| 3162 | function | `hvdivTheory` |
-| 3164 | const fn | `r` |
-| 3176 | function | `scheringTheory` |
-| 3177 | const fn | `inv` |
-| 3186 | const fn | `sr` |
-| 3198 | const fn | `studyNet` |
-| 3199 | function | `studyQ` |
-| 3206 | function | `emtSpectra` |
-| 3209 | function | `emtReadings` |
-| 3212 | const fn | `studyKey` |
-| 3213 | function | `studyOpen` |
-| 3226 | function | `studyAct` |
-| 3251 | function | `netViewOpen` |
-| 3258 | const fn | `legend` |
-| 3282 | function | `nvEdit` |
-| 3291 | function | `nvApply` |
-| 3292 | const fn | `same` |
-| 3293 | const fn | `put` |
-| 3310 | function | `areaBind` |
-| 3318 | function | `areaChosen` |
-| 3319 | function | `areaSplit` |
-| 3323 | function | `areaShow` |
-| 3335 | function | `areaCompare` |
-| 3347 | function | `areaEmt` |
-| 3358 | function | `fosterPlot` |
-| 3360 | const fn | `X` |
-| 3361 | const fn | `line` |
-| 3367 | function | `fosterShow` |
-| 3376 | function | `fdneShow` |
-| 3382 | function | `areaBack` |
-| 3385 | function | `mtdcTheory` |
-| 3391 | function | `dcdcSteady` |
-| 3396 | function | `dcdcTheory` |
-| 3397 | const fn | `row` |
-| 3401 | function | `b4Theory` |
-| 3406 | function | `studyTheory` |
-| 3424 | const fn | `X` |
-| 3511 | function | `formulaTheory` |
-| 3630 | function | `nodeAvg` |
-| 3636 | function | `circuitForMath` |
-| 3672 | function | `scheduleMath` |
-| 3673 | function | `batteryKey` |
-| 3675 | function | `mathChoices` |
-| 3676 | const fn | `prim` |
-| 3678 | function | `renderMathChoices` |
-| 3680 | function | `runTemplate` |
-| 3686 | function | `runMath` |
-| 3713 | function | `saveLocal` |
-| 3714 | function | `saveLocalSoon` |
-| 3716 | function | `download` |
-| 3717 | function | `exportCSV` |
-| 3723 | function | `syncScopeInputs` |
-| 3724 | function | `setSpeed` |
-| 3727 | function | `openSettings` |
-| 3728 | const fn | `sel` |
-| 3729 | const fn | `chk` |
-| 3756 | function | `applyLook` |
-| 3760 | function | `boot` |
-| 3833 | const fn | `navOpen` |
-| 3849 | const fn | `probeSel` |
-| 3917 | function | `gpuBadge` |
-| 3923 | function | `renderTheoryLive` |
-| 3927 | function | `initPanels` |
-| 3928 | const fn | `one` |
-| 3929 | const fn | `pick` |
-| 3930 | const fn | `shut` |
-| 3931 | const fn | `live` |
+| 1018 | function | `partSentence` |
+| 1019 | function | `propsComp` |
+| 1020 | const fn | `secOf` |
+| 1022 | const fn | `exprV` |
+| 1023 | const fn | `inpB` |
+| 1024 | const fn | `row` |
+| 1030 | const fn | `wired` |
+| 1044 | function | `propsJunc` |
+| 1046 | function | `propsWire` |
+| 1052 | function | `propsMulti` |
+| 1055 | function | `propsCircuit` |
+| 1067 | const fn | `opt` |
+| 1077 | const fn | `sv` |
+| 1113 | const fn | `chk` |
+| 1130 | function | `dmModel` |
+| 1131 | function | `dmKey` |
+| 1134 | function | `dmSection` |
+| 1138 | function | `dmHTML` |
+| 1145 | const fn | `sel` |
+| 1165 | function | `bindDm` |
+| 1170 | function | `dmLabels` |
+| 1180 | function | `dmRun` |
+| 1184 | function | `dmAct` |
+| 1205 | function | `rmsEvents` |
+| 1213 | function | `rmsChart` |
+| 1222 | function | `rmsRender` |
+| 1230 | const fn | `num` |
+| 1231 | const fn | `ctl` |
+| 1232 | const fn | `cvw` |
+| 1256 | const fn | `lkl` |
+| 1259 | const fn | `leg` |
+| 1279 | const fn | `col` |
+| 1292 | function | `rmsModes` |
+| 1294 | const fn | `grp` |
+| 1295 | const fn | `w` |
+| 1298 | function | `rmsRun` |
+| 1303 | function | `rmsReport` |
+| 1304 | function | `bindProps` |
+| 1341 | function | `diagItems` |
+| 1350 | function | `renderDiag` |
+| 1361 | function | `openDiag` |
+| 1362 | function | `flashComp` |
+| 1370 | function | `stepAdvice` |
+| 1382 | function | `stepAdviceShow` |
+| 1383 | function | `scheduleStepCheck` |
+| 1384 | function | `runStepCheck` |
+| 1385 | const fn | `inPage` |
+| 1392 | function | `syncStepMode` |
+| 1478 | function | `scenSetCode` |
+| 1479 | function | `scenState` |
+| 1480 | function | `scenTab` |
+| 1481 | function | `scenOut` |
+| 1482 | function | `scenWorker` |
+| 1484 | function | `scenRun` |
+| 1492 | function | `scenStop` |
+| 1493 | function | `scenDone` |
+| 1495 | function | `scenMsg` |
+| 1510 | function | `scenBatch` |
+| 1515 | function | `scenEval` |
+| 1518 | function | `addonDock` |
+| 1525 | function | `renderAddons` |
+| 1526 | const fn | `vsel` |
+| 1540 | function | `knockToast` |
+| 1543 | function | `initAddons` |
+| 1550 | function | `scenBatchWrite` |
+| 1553 | function | `renderScenFiles` |
+| 1556 | const fn | `scenNum` |
+| 1557 | function | `scenTable` |
+| 1558 | function | `scenShow` |
+| 1572 | function | `scenTicks` |
+| 1573 | function | `scenPlot` |
+| 1577 | const fn | `thin` |
+| 1584 | const fn | `dig` |
+| 1598 | function | `cmdShow` |
+| 1608 | function | `cmdScope` |
+| 1611 | function | `initCatalog` |
+| 1615 | function | `initConsole` |
+| 1619 | function | `applyCircuit` |
+| 1624 | function | `initScenarios` |
+| 1631 | function | `liveApply` |
+| 1634 | function | `closeMenu` |
+| 1635 | function | `openMenu` |
+| 1665 | const fn | `PS_WORD` |
+| 1667 | const fn | `psSym` |
+| 1668 | function | `pinScopeOf` |
+| 1671 | const fn | `word` |
+| 1684 | const fn | `side` |
+| 1686 | const fn | `inScope` |
+| 1688 | function | `liveVal` |
+| 1690 | function | `scopeToggle` |
+| 1692 | function | `openScopeSub` |
+| 1704 | function | `pinScopeHtml` |
+| 1705 | const fn | `chip` |
+| 1706 | const fn | `pin` |
+| 1708 | const fn | `col` |
+| 1716 | function | `pinScopeTick` |
+| 1722 | function | `openPinScope` |
+| 1736 | function | `closePinScope` |
+| 1740 | function | `updateHover` |
+| 1758 | const fn | `atTop` |
+| 1759 | function | `topDoc` |
+| 1760 | function | `defsOf` |
+| 1761 | const fn | `pid` |
+| 1762 | function | `fullDoc` |
+| 1764 | function | `commitView` |
+| 1766 | function | `viewDiag` |
+| 1767 | const fn | `rel` |
+| 1770 | function | `compAt` |
+| 1775 | function | `allComps` |
+| 1776 | const fn | `walk` |
+| 1782 | function | `partDef` |
+| 1784 | function | `pdefaults` |
+| 1785 | function | `subParams` |
+| 1787 | function | `placeOk` |
+| 1789 | function | `renameChannels` |
+| 1791 | function | `levelDoc` |
+| 1792 | function | `applyLevel` |
+| 1793 | function | `groupSel` |
+| 1798 | function | `expandSub` |
+| 1802 | function | `libToSub` |
+| 1804 | function | `uniqueSub` |
+| 1805 | function | `subMenu` |
+| 1809 | function | `enterSub` |
+| 1815 | function | `leaveSub` |
+| 1821 | function | `renderCrumbs` |
+| 1829 | function | `curDef` |
+| 1830 | function | `publicOf` |
+| 1831 | function | `togglePublic` |
+| 1839 | function | `propsSub` |
+| 1847 | function | `bindSub` |
+| 1855 | function | `propsDef` |
+| 1870 | function | `bindDef` |
+| 1886 | function | `exportDef` |
+| 1888 | function | `importDefs` |
+| 1899 | function | `palLoad` |
+| 1900 | function | `palSave` |
+| 1901 | function | `palRecent` |
+| 1902 | function | `palItem` |
+| 1906 | function | `renderPalette` |
+| 1914 | const fn | `isOpen` |
+| 1928 | function | `tutorial` |
+| 1931 | function | `circuitSig` |
+| 1941 | function | `tutorialRef` |
+| 1942 | function | `theoryValidity` |
+| 1948 | function | `staleBanner` |
+| 1951 | function | `bindRestore` |
+| 1952 | function | `loadTutorial` |
+| 1960 | function | `migrateFile` |
+| 1963 | function | `applyProject` |
+| 1974 | function | `renderTutorial` |
+| 1984 | function | `gallery` |
+| 1990 | function | `api` |
+| 1991 | function | `paramsOf` |
+| 1994 | function | `avgOver` |
+| 1997 | function | `simValue` |
+| 2003 | function | `lastPP` |
+| 2005 | function | `runTheory` |
+| 2018 | function | `cmpRows` |
+| 2019 | function | `stepsHTML` |
+| 2020 | function | `renderTheory` |
+| 2052 | function | `rippleDev` |
+| 2054 | function | `periodAvgAt` |
+| 2056 | function | `samplingTheory` |
+| 2065 | const fn | `lastAt` |
+| 2087 | function | `polyTheory` |
+| 2094 | const fn | `frac` |
+| 2123 | function | `lastPeriods` |
+| 2124 | function | `evalOrderHTML` |
+| 2133 | function | `genScTheory` |
+| 2135 | const fn | `Iac` |
+| 2143 | function | `shaftModes` |
+| 2150 | function | `fbmTheory` |
+| 2158 | function | `ieee9Theory` |
+| 2166 | function | `twoAreaTheory` |
+| 2176 | function | `ieee9EqTheory` |
+| 2188 | function | `schedNow` |
+| 2190 | function | `fundOf` |
+| 2196 | function | `ssscNet3` |
+| 2197 | const fn | `c` |
+| 2200 | const fn | `ser` |
+| 2201 | const fn | `ln` |
+| 2209 | function | `ssscTheory` |
+| 2244 | function | `ccscTheory` |
+| 2249 | const fn | `cm` |
+| 2251 | const fn | `dev` |
+| 2254 | const fn | `lineI` |
+| 2275 | function | `ieee9ssscTheory` |
+| 2290 | function | `hvdcTheory` |
+| 2315 | function | `gfmIslandDvoc` |
+| 2328 | function | `gfmTheory` |
+| 2370 | function | `ieee9GfmTheory` |
+| 2389 | function | `hvdcGfmTheory` |
+| 2402 | function | `lccTheory` |
+| 2403 | const fn | `st` |
+| 2409 | const fn | `g` |
+| 2421 | function | `wbModelHTML` |
+| 2429 | function | `cableXbTheory` |
+| 2430 | const fn | `rms` |
+| 2431 | const fn | `pk` |
+| 2443 | const fn | `v` |
+| 2448 | function | `lineFdTheory` |
+| 2449 | const fn | `lab` |
+| 2457 | const fn | `pk` |
+| 2464 | function | `trvAfterZero` |
+| 2470 | function | `trvSvg` |
+| 2472 | const fn | `path` |
+| 2479 | function | `trvTerminalTheory` |
+| 2492 | function | `trvSlfTheory` |
+| 2512 | function | `lightningTheory` |
+| 2514 | const fn | `pk` |
+| 2535 | function | `gisPeaks` |
+| 2536 | function | `atT` |
+| 2538 | function | `gisPath` |
+| 2542 | function | `gis765Theory` |
+| 2553 | function | `gisVftoTheory` |
+| 2562 | function | `dsRestrikeTheory` |
+| 2577 | function | `inscoHTML` |
+| 2588 | function | `inscoAct` |
+| 2593 | function | `inscoTheory` |
+| 2599 | function | `netFaultTheory` |
+| 2618 | function | `inrushTheory` |
+| 2632 | function | `busDqTheory` |
+| 2640 | function | `subLegsTheory` |
+| 2652 | function | `currentCtlTheory` |
+| 2659 | const fn | `R` |
+| 2662 | const fn | `over` |
+| 2672 | const fn | `row` |
+| 2683 | function | `voltageCtlTheory` |
+| 2690 | const fn | `dev` |
+| 2711 | function | `blocksTheory` |
+| 2726 | function | `pcmTheory` |
+| 2752 | function | `codeTheory` |
+| 2762 | function | `eisTheory` |
+| 2764 | const fn | `ser` |
+| 2777 | function | `imSteady` |
+| 2780 | function | `imPar` |
+| 2781 | function | `phaseRms` |
+| 2782 | function | `vfTheory` |
+| 2795 | function | `focTheory` |
+| 2812 | function | `synTheory` |
+| 2831 | const fn | `need` |
+| 2851 | function | `pmTheory` |
+| 2853 | const fn | `mtpa` |
+| 2869 | function | `srmTheory` |
+| 2884 | const fn | `curve` |
+| 2895 | function | `lgTheory` |
+| 2906 | const fn | `cr` |
+| 2913 | function | `chaosTheory` |
+| 2928 | function | `nnCycles` |
+| 2931 | function | `genCtlTheory` |
+| 2944 | function | `evTheory` |
+| 2958 | function | `nnTheory` |
+| 2975 | function | `nnGuiCode` |
+| 2981 | function | `runNNCompare` |
+| 2989 | function | `dcDriveTheory` |
+| 2990 | const fn | `per` |
+| 2991 | const fn | `cross` |
+| 3021 | function | `twModel` |
+| 3024 | const fn | `g` |
+| 3027 | function | `twLattice` |
+| 3034 | const fn | `marks` |
+| 3037 | function | `twTheory` |
+| 3045 | const fn | `at` |
+| 3062 | function | `arTheory` |
+| 3082 | function | `impulseMeasure` |
+| 3084 | const fn | `cross` |
+| 3087 | function | `marxTheory` |
+| 3105 | function | `chopModel` |
+| 3108 | const fn | `f` |
+| 3111 | function | `chopTheory` |
+| 3125 | function | `cmp3` |
+| 3129 | function | `hvExact` |
+| 3130 | function | `hv153Theory` |
+| 3156 | function | `besI1e` |
+| 3158 | function | `heaviside` |
+| 3160 | function | `lossTheory` |
+| 3179 | function | `vtBreak` |
+| 3180 | function | `vtTheory` |
+| 3201 | function | `hvdivTheory` |
+| 3203 | const fn | `r` |
+| 3215 | function | `scheringTheory` |
+| 3216 | const fn | `inv` |
+| 3225 | const fn | `sr` |
+| 3237 | const fn | `studyNet` |
+| 3238 | function | `studyQ` |
+| 3245 | function | `emtSpectra` |
+| 3248 | function | `emtReadings` |
+| 3251 | const fn | `studyKey` |
+| 3252 | function | `studyOpen` |
+| 3265 | function | `studyAct` |
+| 3290 | function | `netViewOpen` |
+| 3297 | const fn | `legend` |
+| 3321 | function | `nvEdit` |
+| 3330 | function | `nvApply` |
+| 3331 | const fn | `same` |
+| 3332 | const fn | `put` |
+| 3349 | function | `areaBind` |
+| 3357 | function | `areaChosen` |
+| 3358 | function | `areaSplit` |
+| 3362 | function | `areaShow` |
+| 3374 | function | `areaCompare` |
+| 3386 | function | `areaEmt` |
+| 3397 | function | `fosterPlot` |
+| 3399 | const fn | `X` |
+| 3400 | const fn | `line` |
+| 3406 | function | `fosterShow` |
+| 3415 | function | `fdneShow` |
+| 3421 | function | `areaBack` |
+| 3424 | function | `mtdcTheory` |
+| 3430 | function | `dcdcSteady` |
+| 3435 | function | `dcdcTheory` |
+| 3436 | const fn | `row` |
+| 3440 | function | `b4Theory` |
+| 3445 | function | `studyTheory` |
+| 3463 | const fn | `X` |
+| 3550 | function | `formulaTheory` |
+| 3669 | function | `nodeAvg` |
+| 3675 | function | `circuitForMath` |
+| 3711 | function | `scheduleMath` |
+| 3712 | function | `batteryKey` |
+| 3714 | function | `mathChoices` |
+| 3715 | const fn | `prim` |
+| 3717 | function | `renderMathChoices` |
+| 3719 | function | `runTemplate` |
+| 3725 | function | `runMath` |
+| 3752 | function | `saveLocal` |
+| 3753 | function | `saveLocalSoon` |
+| 3755 | function | `download` |
+| 3756 | function | `exportCSV` |
+| 3762 | function | `syncScopeInputs` |
+| 3763 | function | `setSpeed` |
+| 3766 | function | `openSettings` |
+| 3767 | const fn | `sel` |
+| 3768 | const fn | `chk` |
+| 3795 | function | `applyLook` |
+| 3799 | function | `boot` |
+| 3872 | const fn | `navOpen` |
+| 3888 | const fn | `probeSel` |
+| 3956 | function | `gpuBadge` |
+| 3962 | function | `renderTheoryLive` |
+| 3966 | function | `initPanels` |
+| 3967 | const fn | `one` |
+| 3968 | const fn | `pick` |
+| 3969 | const fn | `shut` |
+| 3970 | const fn | `live` |
 
 ### `web/studio/bus.js`
 
@@ -1149,6 +1159,81 @@
 | 162 | const fn | `add` |
 | 163 | const fn | `bit` |
 
+### `web/studio/catalog.js`
+
+| Γραμμή | Είδος | Όνομα |
+|---:|---|---|
+| 9 | const fn | `esc` |
+| 13 | const fn | `norm` |
+| 14 | const fn | `toks` |
+| 17 | function | `search` |
+| 30 | function | `load` |
+| 33 | const fn | `entry` |
+| 36 | const fn | `$` |
+| 37 | function | `init` |
+| 42 | function | `show` |
+| 46 | function | `sentence` |
+| 47 | function | `draw` |
+| 56 | function | `more` |
+| 67 | function | `open` |
+| 74 | function | `docShow` |
+| 83 | function | `light` |
+| 84 | function | `tour` |
+| 87 | function | `step` |
+| 103 | function | `end` |
+
+### `web/studio/catalog_text.js`
+
+_(χωρίς συναρτήσεις)_
+
+### `web/studio/compose.js`
+
+| Γραμμή | Είδος | Όνομα |
+|---:|---|---|
+| 18 | const fn | `MNA` |
+| 20 | class | `ComposeError` |
+| 21 | const fn | `fail` |
+| 29 | function | `dist` |
+| 31 | function | `nearest` |
+| 34 | const fn | `maybe` |
+| 35 | const fn | `listOf` |
+| 37 | function | `types` |
+| 38 | function | `typeOf` |
+| 46 | const fn | `normU` |
+| 47 | const fn | `scale` |
+| 49 | function | `parseNum` |
+| 58 | const fn | `ok` |
+| 66 | function | `paramDefs` |
+| 68 | function | `value` |
+| 87 | function | `pinInfo` |
+| 90 | function | `show` |
+| 93 | const fn | `kindText` |
+| 96 | class | `Circuit` |
+| 97 | method | `constructor` |
+| 99 | method | `project` |
+| 100 | method | `comp` |
+| 103 | method | `taken` |
+| 104 | method | `newId` |
+| 105 | method | `place` |
+| 109 | method | `add` |
+| 118 | method | `endpoint` |
+| 125 | method | `pinOf` |
+| 126 | method | `connect` |
+| 136 | const fn | `same` |
+| 139 | method | `ground` |
+| 144 | method | `disconnect` |
+| 147 | method | `remove` |
+| 154 | method | `set` |
+| 156 | method | `get` |
+| 159 | method | `rename` |
+| 166 | method | `ends` |
+| 174 | method | `free` |
+| 178 | method | `check` |
+| 182 | method | `info` |
+| 186 | const fn | `isGnd` |
+| 189 | function | `describe` |
+| 196 | function | `apply` |
+
 ### `web/studio/console.js`
 
 | Γραμμή | Είδος | Όνομα |
@@ -1179,16 +1264,16 @@
 | 84 | function | `submit` |
 | 91 | function | `done` |
 | 99 | function | `page` |
-| 100 | function | `remember` |
-| 102 | function | `interrupt` |
-| 108 | function | `complete` |
-| 116 | function | `key` |
-| 129 | function | `whos` |
-| 131 | function | `file` |
-| 134 | function | `upload` |
-| 138 | function | `script` |
-| 146 | function | `saveScript` |
-| 148 | function | `toScen` |
+| 101 | function | `remember` |
+| 103 | function | `interrupt` |
+| 109 | function | `complete` |
+| 117 | function | `key` |
+| 130 | function | `whos` |
+| 132 | function | `file` |
+| 135 | function | `upload` |
+| 139 | function | `script` |
+| 149 | function | `saveScript` |
+| 151 | function | `toScen` |
 
 ### `web/studio/console_worker.js`
 
@@ -2552,41 +2637,41 @@ _(χωρίς συναρτήσεις)_
 
 | Γραμμή | Είδος | Όνομα |
 |---:|---|---|
-| 21 | const fn | `tut` |
-| 22 | const fn | `Study` |
-| 28 | function | `folderStart` |
-| 31 | const fn | `put` |
-| 35 | const fn | `lines` |
-| 41 | function | `folderEnd` |
-| 46 | function | `defaultKeys` |
-| 51 | function | `measure` |
-| 63 | function | `decimate` |
-| 68 | function | `run` |
-| 78 | const fn | `push` |
-| 108 | function | `open` |
-| 116 | const fn | `index` |
-| 123 | function | `session` |
-| 124 | function | `setLive` |
-| 132 | function | `advance` |
-| 144 | function | `closeSession` |
-| 147 | function | `tutorial` |
-| 149 | function | `tutorials` |
-| 151 | function | `handle` |
-| 171 | const fn | `sk` |
-| 180 | function | `bifPoint` |
-| 181 | function | `bifSpec` |
-| 185 | function | `bifurcation` |
-| 189 | const fn | `json` |
+| 22 | const fn | `tut` |
+| 23 | const fn | `Study` |
+| 29 | function | `folderStart` |
+| 32 | const fn | `put` |
+| 36 | const fn | `lines` |
+| 42 | function | `folderEnd` |
+| 47 | function | `defaultKeys` |
+| 52 | function | `measure` |
+| 64 | function | `decimate` |
+| 69 | function | `run` |
+| 79 | const fn | `push` |
+| 109 | function | `open` |
+| 117 | const fn | `index` |
+| 124 | function | `session` |
+| 125 | function | `setLive` |
+| 133 | function | `advance` |
+| 145 | function | `closeSession` |
+| 148 | function | `tutorial` |
+| 150 | function | `tutorials` |
+| 152 | function | `handle` |
+| 173 | const fn | `sk` |
+| 182 | function | `bifPoint` |
+| 183 | function | `bifSpec` |
+| 187 | function | `bifurcation` |
+| 191 | const fn | `json` |
 
 ### `web/studio/scenario_worker.js`
 
 | Γραμμή | Είδος | Όνομα |
 |---:|---|---|
 | 11 | const fn | `post` |
-| 75 | function | `boot` |
-| 95 | function | `batch` |
-| 103 | function | `listFiles` |
-| 106 | function | `evalAddon` |
+| 80 | function | `boot` |
+| 100 | function | `batch` |
+| 108 | function | `listFiles` |
+| 111 | function | `evalAddon` |
 
 ### `web/studio/scope.js`
 
@@ -3185,22 +3270,22 @@ _(χωρίς συναρτήσεις)_
 
 | Γραμμή | Είδος | Όνομα |
 |---:|---|---|
-| 55 | function | `line_model` |
-| 81 | function | `line_action` |
-| 94 | function | `study_action` |
-| 108 | function | `accel_info` |
-| 117 | function | `scenario` |
-| 146 | class | `Handler` |
-| 148 | method | `Handler.local` |
-| 152 | method | `Handler.alive` |
-| 162 | method | `Handler.body` |
-| 171 | method | `Handler.addon_get` |
-| 201 | method | `Handler.addon_post` |
-| 228 | method | `Handler.send` |
-| 244 | method | `Handler.do_GET` |
-| 275 | method | `Handler.do_POST` |
-| 356 | function | `main` |
-| 384 | function | `frozen_module` |
+| 56 | function | `line_model` |
+| 82 | function | `line_action` |
+| 95 | function | `study_action` |
+| 109 | function | `accel_info` |
+| 118 | function | `scenario` |
+| 147 | class | `Handler` |
+| 149 | method | `Handler.local` |
+| 153 | method | `Handler.alive` |
+| 163 | method | `Handler.body` |
+| 172 | method | `Handler.addon_get` |
+| 202 | method | `Handler.addon_post` |
+| 229 | method | `Handler.send` |
+| 245 | method | `Handler.do_GET` |
+| 281 | method | `Handler.do_POST` |
+| 362 | function | `main` |
+| 390 | function | `frozen_module` |
 
 ### `engine/__init__.py`
 
@@ -3682,6 +3767,116 @@ _(χωρίς συναρτήσεις)_
 | 238 | function | `rule` |
 | 250 | function | `choose` |
 
+### `pcl/compose.py`
+
+| Γραμμή | Είδος | Όνομα |
+|---:|---|---|
+| 37 | function | `_close` |
+| 44 | function | `_js` |
+| 55 | function | `_num` |
+| 64 | class | `Circuit` |
+| 67 | method | `Circuit.__init__` |
+| 72 | method | `Circuit._op` |
+| 81 | method | `Circuit.__repr__` |
+| 89 | method | `Circuit.add` |
+| 97 | method | `Circuit.connect` |
+| 102 | method | `Circuit.disconnect` |
+| 106 | method | `Circuit.remove` |
+| 114 | method | `Circuit.set` |
+| 138 | method | `Circuit.get` |
+| 145 | method | `Circuit.check` |
+| 150 | method | `Circuit.free` |
+| 156 | method | `Circuit.part` |
+| 165 | method | `Circuit.parts` |
+| 169 | method | `Circuit.rename` |
+| 181 | method | `Circuit.adopt` |
+| 210 | method | `Circuit._replace` |
+| 236 | method | `Circuit.sim` |
+| 260 | method | `Circuit.draw` |
+| 272 | function | `_plain` |
+| 280 | function | `_is_list` |
+| 286 | function | `_short_num` |
+| 290 | function | `_pin` |
+| 301 | class | `Part` |
+| 306 | method | `Part.__init__` |
+| 312 | method | `Part.id` |
+| 316 | method | `Part.type` |
+| 319 | method | `Part.info` |
+| 323 | method | `Part.pin` |
+| 328 | method | `Part.remove` |
+| 331 | method | `Part.__getattr__` |
+| 346 | method | `Part.__setattr__` |
+| 351 | method | `Part.__getitem__` |
+| 355 | method | `Part.__setitem__` |
+| 358 | method | `Part.__rshift__` |
+| 361 | method | `Part.__rrshift__` |
+| 364 | method | `Part.__or__` |
+| 367 | method | `Part.__repr__` |
+| 378 | class | `Pin` |
+| 382 | method | `Pin.__init__` |
+| 386 | method | `Pin.__rshift__` |
+| 389 | method | `Pin.__rrshift__` |
+| 392 | method | `Pin.__repr__` |
+| 396 | class | `_Ground` |
+| 400 | method | `_Ground.__rshift__` |
+| 403 | method | `_Ground.__rrshift__` |
+| 406 | method | `_Ground.__repr__` |
+| 413 | class | `_Chain` |
+| 417 | method | `_Chain.__init__` |
+| 420 | method | `_Chain.__rshift__` |
+| 423 | method | `_Chain.__rrshift__` |
+| 426 | method | `_Chain.__or__` |
+| 429 | method | `_Chain.__repr__` |
+| 433 | function | `_circuit_of` |
+| 444 | function | `_ends` |
+| 459 | function | `_chain` |
+| 472 | function | `_parallel` |
+| 484 | class | `Wave` |
+| 488 | method | `Wave.__init__` |
+| 494 | method | `Wave.__len__` |
+| 497 | method | `Wave.__iter__` |
+| 500 | method | `Wave.__call__` |
+| 518 | method | `Wave.__getitem__` |
+| 526 | method | `Wave._trap` |
+| 535 | method | `Wave.mean` |
+| 538 | method | `Wave.rms` |
+| 547 | method | `Wave.min` |
+| 550 | method | `Wave.max` |
+| 553 | method | `Wave.pp` |
+| 557 | method | `Wave.end` |
+| 560 | method | `Wave.__repr__` |
+| 567 | class | `_Kind` |
+| 568 | method | `_Kind.__init__` |
+| 571 | method | `_Kind.__getattr__` |
+| 576 | method | `_Kind.__getitem__` |
+| 579 | method | `_Kind.__dir__` |
+| 583 | class | `Run` |
+| 588 | method | `Run._of` |
+| 592 | method | `Run._keys` |
+| 595 | method | `Run._wave` |
+| 601 | method | `Run.__getattr__` |
+| 606 | method | `Run.__repr__` |
+| 612 | class | `Runs` |
+| 615 | method | `Runs.__repr__` |
+| 618 | method | `Runs.__getattr__` |
+| 624 | class | `_KindMany` |
+| 625 | method | `_KindMany.__init__` |
+| 628 | method | `_KindMany.__getattr__` |
+| 636 | function | `_plot_data` |
+| 649 | function | `plot` |
+| 657 | function | `circuit` |
+| 664 | function | `current_circuit` |
+| 672 | function | `_caller_names` |
+| 679 | function | `sim` |
+| 686 | function | `draw` |
+| 693 | function | `check` |
+| 700 | function | `connect` |
+| 705 | function | `remove` |
+| 711 | function | `parts` |
+| 716 | function | `describe` |
+| 722 | function | `_maker` |
+| 748 | function | `_echo_lines` |
+
 ### `pcl/console.py`
 
 | Γραμμή | Είδος | Όνομα |
@@ -3695,54 +3890,56 @@ _(χωρίς συναρτήσεις)_
 | 64 | function | `show_data` |
 | 88 | function | `_plain` |
 | 98 | function | `_user_names` |
-| 104 | function | `_size` |
-| 118 | function | `_short` |
-| 129 | function | `_whos_rows` |
-| 138 | function | `_whos_text` |
-| 149 | function | `_clear_names` |
-| 162 | function | `_jsonable` |
-| 178 | function | `_mat_ok` |
-| 198 | function | `_save_names` |
-| 221 | function | `_load_names` |
-| 245 | function | `plot_data` |
-| 291 | function | `_help_text` |
-| 303 | class | `Console` |
-| 306 | method | `Console.__init__` |
-| 320 | method | `Console._hook` |
-| 329 | method | `Console.set_context` |
-| 354 | method | `Console._network` |
-| 366 | method | `Console.push` |
-| 381 | method | `Console.block` |
-| 405 | method | `Console.reset` |
-| 410 | method | `Console._name` |
-| 413 | method | `Console._run` |
-| 435 | method | `Console._reply` |
-| 439 | method | `Console.complete` |
-| 461 | method | `Console.clc` |
-| 465 | method | `Console.whos` |
-| 469 | method | `Console.clear` |
-| 478 | method | `Console.save` |
-| 484 | method | `Console.load` |
-| 489 | method | `Console.help` |
-| 493 | method | `Console.plot` |
-| 499 | method | `Console.scope` |
-| 506 | method | `Console.run` |
-| 520 | method | `Console.handle` |
-| 540 | method | `Console.handle_json` |
-| 544 | function | `_finite` |
-| 555 | function | `_word_command` |
-| 568 | function | `_syntax` |
-| 576 | function | `_format` |
-| 597 | function | `_caller` |
-| 601 | function | `whos` |
-| 606 | function | `clear` |
-| 612 | function | `save` |
-| 617 | function | `load` |
-| 621 | function | `plot` |
-| 627 | function | `scope` |
-| 631 | function | `clc` |
-| 635 | function | `run` |
-| 645 | function | `child` |
+| 106 | function | `_size` |
+| 120 | function | `_short` |
+| 131 | function | `_whos_rows` |
+| 146 | function | `_whos_text` |
+| 157 | function | `_clear_names` |
+| 170 | function | `_jsonable` |
+| 186 | function | `_mat_ok` |
+| 206 | function | `_save_names` |
+| 229 | function | `_load_names` |
+| 253 | function | `plot_data` |
+| 304 | function | `_help_text` |
+| 316 | class | `Console` |
+| 319 | method | `Console.__init__` |
+| 334 | method | `Console._compose` |
+| 347 | method | `Console._echo` |
+| 372 | method | `Console._hook` |
+| 381 | method | `Console.set_context` |
+| 406 | method | `Console._network` |
+| 418 | method | `Console.push` |
+| 433 | method | `Console.block` |
+| 457 | method | `Console.reset` |
+| 462 | method | `Console._name` |
+| 465 | method | `Console._run` |
+| 501 | method | `Console._reply` |
+| 505 | method | `Console.complete` |
+| 527 | method | `Console.clc` |
+| 531 | method | `Console.whos` |
+| 535 | method | `Console.clear` |
+| 544 | method | `Console.save` |
+| 550 | method | `Console.load` |
+| 555 | method | `Console.help` |
+| 559 | method | `Console.plot` |
+| 565 | method | `Console.scope` |
+| 572 | method | `Console.run` |
+| 586 | method | `Console.handle` |
+| 606 | method | `Console.handle_json` |
+| 610 | function | `_finite` |
+| 621 | function | `_word_command` |
+| 634 | function | `_syntax` |
+| 642 | function | `_format` |
+| 663 | function | `_caller` |
+| 667 | function | `whos` |
+| 672 | function | `clear` |
+| 678 | function | `save` |
+| 683 | function | `load` |
+| 687 | function | `plot` |
+| 693 | function | `scope` |
+| 697 | function | `clc` |
+| 701 | function | `run` |
+| 711 | function | `child` |
 
 ### `pcl/control.py`
 
@@ -4736,6 +4933,10 @@ _(χωρίς συναρτήσεις)_
 | 140 | function | `advise` |
 | 155 | function | `solve` |
 | 441 | function | `_with_acdc` |
+
+### `pcl/partlist.py`
+
+_(χωρίς συναρτήσεις)_
 
 ### `pcl/plotting.py`
 

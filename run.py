@@ -33,6 +33,7 @@ from engine import addons as ADDONS
 
 ROOT=Path(__file__).resolve().parent/'web'
 PCL=Path(__file__).resolve().parent/'pcl'       # the pcl package, also for the app's "Σενάρια" panel (3.14)
+DOCS=('GUIDE.md','THEORY.md','API.md','ADDONS.md','TERMS.md')    # 5.1.8: the documents the catalogue opens (/docs/…)
 SLOTS=BoundedSemaphore(2)
 API_MAX=8_000_000                     # bytes of an analysis request
 LINK=ADDONS.Link()      # 3.15: outside programs (Python, MATLAB) → the circuit open in the page
@@ -249,6 +250,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200,{'ok':True,'version':__version__,'engine':'Python + SymPy + SciPy · browser MNA'})
         elif path=='/api/catalog':
             self.send(200,{'models':public_catalog()})
+        elif path.startswith('/docs/'):         # 5.1.8 (ROADMAP §104 step 1): the guide and the theory for «Άνοιγμα» of the catalogue
+            name=path[6:]
+            if name not in DOCS or not (ROOT.parent/'docs'/name).is_file():
+                self.send(404,{'error':'Δεν βρέθηκε.'}); return
+            self.send(200,(ROOT.parent/'docs'/name).read_bytes(),'text/markdown; charset=utf-8')
         elif path.startswith('/pcl/'):          # the pcl package's modules for the "Σενάρια" panel and the add-ons (3.14, 3.15)
             name=path[5:]
             if not (name.endswith('.py') and name.replace('_','').replace('.py','').isalpha() and name!='__main__.py') or not (PCL/name).is_file():

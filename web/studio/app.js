@@ -1014,13 +1014,15 @@ function renderProps(){const box=$('#props-body');if(!box||!propsOpen())return;
  box.innerHTML=h;
  box.querySelectorAll('details.psec').forEach(d=>d.ontoggle=()=>{PS[d.dataset.sec]=d.open;try{localStorage.setItem('pcl2-props-sec',JSON.stringify(PS));}catch{}});
  bindProps(box,one);if(fk)box.querySelector(`[data-k="${CSS.escape(fk)}"]`)?.focus();}
+// 5.1.8 (ROADMAP §104 step 1): what the part is, one sentence of the catalogue (catalog_text.js), under its name
+function partSentence(type){const t=window.CatalogText?.PARTS?.[type];if(!t)return '';return `<p class="psent small muted" title="${esc(t[0])}">${esc(t[1]).replace(/`([^`]+)`/g,'<code>$1</code>')}</p>`;}
 function propsComp(c){const def=partDef(c),p={...pdefaults(c),...c.params},live=new Set(c.live||[]),inpS=new Set(c.inp||[]),machine=['IM','SM','SRM','DCM','GEN3'].includes(c.type),inDef=!atTop(),pub=inDef?publicOf(c.id):new Map();
  const secOf=d=>c.type==='PWM'&&CTL_K.has(d.k)?'ctl':INIT_K.has(d.k)?'init':MECH_K.has(d.k)?'mech':!machine&&LOSS_K.has(d.k)?'loss':'main';
  const groups=new Map();for(const d of def.params){if(d.show&&!d.show(p))continue;const g=secOf(d);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(d);}
  const exprV=d=>{if(!(window.Inputs&&Inputs.exprAt(c,d.k,p[d.k])))return '';const x=S.sim?.net?.inputs?.derived?.find(q=>q.id===c.id&&q.k===d.k);return ` <small class="muted" title="Τιμή από τις εισόδους">= ${x&&x.value!=null?esc(eng(x.value,d.unit||'')):'—'}</small>`;};
  const inpB=d=>!inDef&&d.type==='num'?`<button class="pinbtn${inpS.has(d.k)?' on':''}" data-inp-k="${d.k}" aria-pressed="${inpS.has(d.k)}" title="${inpS.has(d.k)?'Είσοδος του κυκλώματος «'+esc(c.inpName?.[d.k]||(c.id+'_'+d.k).replace(/[^A-Za-z0-9_]/g,'_'))+'»: κλικ για να πάψει να είναι':'⇥ Είσοδος του κυκλώματος: στις παραμέτρους του κυκλώματος με την εξήγησή της, και με το όνομά της σε παραμέτρους «= …» (4.17.1)'}">⇥</button>`:'';
  const row=d=>`<div class="prow"><span>${esc(d.label)}${d.unit?` <em>${esc(d.unit)}</em>`:''}</span><span class="pin-in">${fieldHTML(c,d,p).replace(` id="f_${d.k}"`,'')}${exprV(d)}${inpB(d)}${inDef?(['num','text','select','bool','ref'].includes(d.type)?`<button class="pinbtn pubbtn${pub.has(d.k)?' on':''}" data-pub-k="${d.k}" aria-pressed="${pub.has(d.k)}" title="${pub.has(d.k)?'Δημόσια παράμετρος «'+esc(pub.get(d.k))+'» του υποκυκλώματος: κλικ για να μείνει εσωτερική':'Δημόσια παράμετρος του υποκυκλώματος: αλλάζει χωριστά σε κάθε instance'}">⤴</button>`:''):d.type==='num'&&!P.structural(c.type,d.k)?`<button class="pinbtn${live.has(d.k)?' on':''}" data-pin-k="${d.k}" aria-pressed="${live.has(d.k)}" title="${live.has(d.k)?'Αφαίρεση από τις ζωντανές παράμετροι':'📌 Στις ζωντανές παράμετροι, με ρυθμιστή'}">📌</button>`:''}${!inDef&&atTop()&&window.Watch&&((['num','bool','select'].includes(d.type)&&!P.structural(c.type,d.k))||(c.type==='CONST'&&d.k==='v')||(c.type==='PWM'&&d.k==='ref'))?`<button class="pinbtn${Watch.has(c.id,d.k)?' on':''}" data-wtile-k="${d.k}" aria-pressed="${Watch.has(c.id,d.k)}" title="${Watch.has(c.id,d.k)?'Αφαίρεση του πλακιδίου από το σχέδιο':'▣ Πλακίδιο πάνω στο σχέδιο, δίπλα στο στοιχείο: αλλάζει την ώρα που τρέχει'}">▣</button>`:''}</span>${d.hint?`<small>${esc(d.hint)}</small>`:''}</div>`;
- let h=`<div class="props-head"><div><small>${esc(def.name)}</small><input data-plabel value="${esc(c.label||c.id)}" aria-label="Όνομα στοιχείου"></div><button class="x" data-pclose title="Αποεπιλογή (Esc)">✕</button></div>`;
+ let h=`<div class="props-head"><div><small>${esc(def.name)}</small><input data-plabel value="${esc(c.label||c.id)}" aria-label="Όνομα στοιχείου"></div><button class="x" data-pclose title="Αποεπιλογή (Esc)">✕</button></div>`+partSentence(c.type);
  for(const [g,title] of PSEC){const L=groups.get(g);if(L?.length)h+=psec('p-'+g,title,L.map(row).join(''),{def:g==='main',cnt:L.length});}
  if(c.type==='SUB')h+=propsSub(c);else if(!def.params.length)h+='<p class="muted small">Χωρίς παραμέτρους.</p>';
  const sigIns=Object.entries(P.sigPins(c)).filter(([,v])=>v.dir==='in').map(([k])=>k);
@@ -1392,6 +1394,30 @@ function syncStepMode(){const m=$('#step-mode');if(m)m.value=editor.doc.solve?.s
 // Python in a worker (scenario_worker.js): the pcl package with the app's solver, on a copy of the circuit on the screen
 const SCEN={worker:null,busy:false,ready:false,files:[],t0:0};
 const SCEN_EX={
+ compose:`# Ένα κύκλωμα από κώδικα (5.1.8, GUIDE §66): το χτίζει, το τρέχει με τρεις τιμές της R, μετρά τη σταθερά
+# χρόνου απέναντι στο τ = RC, και το δείχνει στην οθόνη
+import math
+from pcl.compose import *
+
+circuit('RC από κώδικα')
+V1 = VDC(12)
+R1 = R('1 kΩ')
+C1 = C('10 µF')
+gnd >> V1 >> R1 >> C1 >> gnd
+
+R1.R = [470, 1000, 2200]          # μία προσομοίωση ανά τιμή
+ys = sim('60 ms')
+
+rows = []
+for y in ys:
+    v = y.V.C1
+    t63 = next(t for t, x in zip(v.t, v.y) if x >= 12 * (1 - math.exp(-1)))
+    rc = y.point['R1.R'] * 10e-6
+    rows.append({'R (Ω)': y.point['R1.R'], 'τ από την προσομοίωση (ms)': round(t63 * 1e3, 2), 'τ = RC (ms)': round(rc * 1e3, 2)})
+pcl.show(rows, 'Η σταθερά χρόνου')
+plot(ys.V.C1, title='V(C1)')
+draw()
+`,
  ripple:`# Κυμάτωση του ρεύματος στον buck για διάφορα L, απέναντι στη θεωρία ΔI = V_o(1 − D)/(L·f_s)
 b = pcl.tutorial('buck', start='steady')
 sw = b.sweep({'L1.L': ['33u', '47u', '68u', '100u', '150u', '220u']}, t_end='8m',
@@ -1531,6 +1557,7 @@ const scenNum=v=>v===null||v===undefined?'':typeof v==='number'?(Math.abs(v)>=1e
 function scenTable(cols,rows,title){return `<table class="scen-tbl">${title?`<caption>${esc(title)}</caption>`:''}<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${scenNum(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
 function scenShow(d){
  if(d.type==='text'){scenOut(d.text);return;}
+ if(d.type==='circuit'){applyCircuit(d.project,d.name);scenOut('✓ Το κύκλωμα στην οθόνη (Ctrl+Z για το προηγούμενο).');return;} // 5.1.8: draw() of pcl.compose
  if(d.type==='table'){$('#scen-table').insertAdjacentHTML('beforeend',scenTable(d.cols,d.rows,d.title));scenTab('table');return;}
  if(d.type==='sweep'){const cols=[...d.params,...d.names];$('#scen-table').insertAdjacentHTML('beforeend',scenTable(cols,d.rows.map(r=>cols.map(c=>r[c])),d.title));
   scenTab('chart');const x=d.rows.map(r=>r[d.params[0]]);for(const n of d.names)scenPlot({title:(d.title?d.title+': ':'')+n,xlabel:d.params[0],series:[{name:n,x,y:d.rows.map(r=>r[n])}],marks:true});
@@ -1580,8 +1607,20 @@ function cmdShow(d,host){
   for(const [u,ks] of Object.entries(by))scenPlot({host,title:(d.title||'')+(u?` [${u}]`:''),xlabel:'t (s)',series:ks.map(k=>({name:k,x:d.t,y:d.ch[k]}))});}}
 function cmdScope(keys){if(!S.sim)return 'scope: δεν τρέχει προσομοίωση στη σελίδα (▶ πρώτα).';const bad=keys.filter(k=>!S.sim.chIndex?.has(k));
  if(bad.length)return `scope: η προσομοίωση της σελίδας δεν έχει τα κανάλια ${bad.join(', ')} (p.channels()['keys'])`;for(const k of keys)addProbe(k);return '✓ στο scope: '+keys.join(', ');}
+// 5.1.8 (ROADMAP §104 step 1): the catalogue (catalog.js): «Άνοιγμα» and «Δείξε μου» through the page's own paths
+function initCatalog(){if(!window.Catalog)return;$('#open-catalog').onclick=()=>Catalog.show(true);
+ Catalog.init({tutorial:id=>loadTutorial(id),panel:id=>window.Panels?.toggle(id,true),
+  part:type=>{document.body.classList.remove('pal-hidden');const d=P.PARTS[type];const s=$('#pal-search');if(s&&d){s.value=d.name;renderPalette();}return document.querySelector(`.pal-item[data-part="${CSS.escape(type)}"]`);},
+  select:ids=>{const have=new Set(editor.doc.components.map(c=>c.id));editor.select(ids.filter(i=>have.has(i)));renderProps();}});}
 function initConsole(){window.Console?.init({project:()=>project(),name:()=>tutorial().title||'κύκλωμα',net:()=>STUDY.view?.q||null,sel:()=>NV.area?.ids?.slice()||[],scen:()=>S.scenCode||'',
-  toScenario:code=>{scenSetCode(code);saveLocal();window.Dock?.reveal('scen');const d=$('#scen');if(d)d.open=true;},show:cmdShow,scope:cmdScope});}
+  toScenario:code=>{scenSetCode(code);saveLocal();window.Dock?.reveal('scen');const d=$('#scen');if(d)d.open=true;},show:cmdShow,scope:cmdScope,circuit:applyCircuit});}
+// 5.1.8 (ROADMAP §104 step 2, GUIDE §66): draw() of pcl.compose, from the command line or «Σενάρια»: the circuit on the screen,
+// and Ctrl+Z brings back what was there (the drawing; the tutorial becomes «empty», as for a circuit of a study area)
+function applyCircuit(pr,name){if(!pr||!Array.isArray(pr.components))return;
+ const u=editor.undoStack.slice(),before=atTop()?editor.snapshot():null;
+ S.tut={id:'empty',options:{}};S.tutMeta=null;S.tutRef=null;applyProject(pr);renderTutorial();runTheory();runMath();
+ if(before!==null){editor.undoStack=u;editor.undoStack.push(before);editor.redoStack=[];}
+ window.Dock?.reveal('circuit');notice(`Το κύκλωμα «${esc(name||'από κώδικα')}» από κώδικα: ${pr.components.filter(c=>c.type!=='GND'&&c.type!=='JUNC').length} στοιχεία. Ctrl+Z για το προηγούμενο.`,'info');}
 function initScenarios(){const t=$('#scen-code');if(!t)return;t.value=S.scenCode||SCEN_EX.ripple;
  t.addEventListener('input',()=>{S.scenCode=t.value;clearTimeout(SCEN.save);SCEN.save=setTimeout(saveLocal,600);});
  t.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();scenRun();}e.stopPropagation();});
@@ -3900,7 +3939,7 @@ function boot(){
  const grip=$('#grip');grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId);const h0=$('.work').getBoundingClientRect().height,y0=e.clientY;grip.onpointermove=ev=>{$('.work').style.height=Math.max(240,Math.min(1000,h0+ev.clientY-y0))+'px';};grip.onpointerup=()=>{grip.onpointermove=null;};};
  renderPalette();
  // restore last state or start with a tutorial
- initScenarios();initAddons();initPanels();initConsole();
+ initScenarios();initAddons();initPanels();initConsole();initCatalog();
  $('#sel-out')?.addEventListener('click',e=>{if(e.target.closest('[data-selzoom]'))scope.nav('selzoom');else if(e.target.closest('[data-selclear]'))scope.nav('clearsel');else if(e.target.closest('[data-selcsv]'))selCSV();});
  let st=null;try{st=JSON.parse(localStorage.getItem('pcl2-state'));}catch{}
  const qs=new URLSearchParams(location.search),want=qs.get('tutorial');let imp=null;
@@ -3943,6 +3982,7 @@ function initPanels(){const R=window.Panels;if(!R)return;
  R.register({id:'diag',title:'Κονσόλα διαγνωστικών',group:'pane',sel:'#diag',isOpen:()=>$('#diag').open&&!$('#scope-card').hidden,can:()=>$('#scope-card').hidden?'Είναι μέσα στην «Προσομοίωση και scopes»':'',open:()=>{$('#diag').open=true;},close:()=>{$('#diag').open=false;}});
  R.register({id:'gallery',title:'Tutorials',sel:'#gallery',open:()=>gallery(true),close:()=>gallery(false)});
  R.register({id:'settings',title:'Ρυθμίσεις',sel:'#settings',open:openSettings,close:()=>{$('#settings').hidden=true;}});
+ R.register({id:'catalog',title:'Κατάλογος',sel:'#catalog',open:()=>window.Catalog?.show(true),close:()=>window.Catalog?.show(false)}); // 5.1.8 (ROADMAP §104 step 1)
  R.register({id:'netview',title:'Διάγραμμα του δικτύου',sel:'#netview',can:()=>STUDY.view?'':'Ανοίγει από μια μελέτη δικτύου («🗺 Διάγραμμα του δικτύου»)',open:netViewOpen,close:()=>$('#nv-close').click()});
  R.register({id:'inspector',title:'Ρυθμίσεις στοιχείου',sel:'#inspector',can:pick(()=>true,'Διάλεξε ένα στοιχείο'),open:()=>{const c=one(),r=editor.holder.getBoundingClientRect();openInspector(c.id,r.left+r.width/2,r.top+40);},close:closeInspector});
  R.register({id:'inside',title:'⧉ Μέσα σε στοιχείο',sel:'#lib-inside',lazy:true,isOpen:()=>!!window.Inside?.openId(),can:pick(c=>!!window.Inside?.can(c),'Διάλεξε ένα στοιχείο βιβλιοθήκης (π.χ. AVR, πυλώνας)'),

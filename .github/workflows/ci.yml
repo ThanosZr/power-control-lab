@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   checks:
-    name: Γρήγοροι έλεγχοι (χάρτης κώδικα, API, μοιρασιά των tests)
+    name: Γρήγοροι έλεγχοι (χάρτης κώδικα, API, κατάλογος, μοιρασιά των tests)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,8 @@ jobs:
         run: python tools/codemap.py --check
       - name: Δημόσιο API καταγεγραμμένο, χωρίς αφαίρεση (3.18, βάση για την 4.0)
         run: python tools/api_surface.py --check
+      - name: Ο κατάλογος ενημερωμένος, με πρόταση για κάθε στοιχείο και κάρτα (5.1.8, ROADMAP §104)
+        run: python tools/catalog.py --check
       - name: Η μοιρασιά των αρχείων των tests στα 6 jobs
         run: python tools/test_shards.py list --n 6
 

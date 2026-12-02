@@ -161,6 +161,23 @@ class Guide(unittest.TestCase):
             said = re.search(r'Τυπώνει:\n\n```\n(.*?)```', sec, re.S).group(1).strip()
             self.assertEqual(r.stdout.strip(), said)
 
+    def test_the_python_examples_of_5_1_8_run_as_written(self):
+        # §66: a circuit from code as a script (check, sim, several values, a wrong unit) and in the command line (the echo,
+        # «;», a part with several values, a wrong parameter)
+        bl = blocks('5.1.8')
+        self.assertEqual(len(bl), 2)
+        text = (ROOT / 'docs' / 'GUIDE.md').read_text(encoding='utf-8')
+        sec = [q for q in re.split(r'(?m)^## ', text) if q.startswith('66. ')][0]
+        said = re.findall(r'Τυπώνει:\n\n```\n(.*?)```', sec, re.S)
+        self.assertEqual(len(said), 2)
+        for (head, code), out in zip(bl, said):
+            self.assertTrue(head.startswith('66. '), head)
+            with tempfile.TemporaryDirectory() as d:
+                env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONIOENCODING='utf-8', PCL_HOME=d)
+                r = subprocess.run([sys.executable, '-c', code], cwd=d, env=env, capture_output=True, text=True, encoding='utf-8', timeout=600)
+                self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+                self.assertEqual(r.stdout.strip(), out.strip())
+
     def test_the_python_example_of_5_1_7_runs_as_written(self):
         # §65: the LCC link as a part of the drawing: the link of hvdc_lcc as the model reads it, its load flow, its RMS with the
         # fault of its switch

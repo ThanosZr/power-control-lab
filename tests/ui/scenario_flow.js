@@ -3,7 +3,7 @@
 // Usage: python run.py --no-browser --port 8765  then  node tests/ui/scenario_flow.js http://127.0.0.1:8765/ <out-dir>
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const os=require('os');const OUT=process.argv[3]||'.';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1500,height:1200}});const p=await ctx.newPage();const errs=[];
- p.on('pageerror',e=>errs.push(String(e.stack||e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text());});
+ p.on('pageerror',e=>errs.push(String(e.stack||e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text()+(m.location()?.url?' @ '+m.location().url:''));});
  const ok=(c,msg)=>{if(!c){console.error('FAIL: '+msg);process.exitCode=1;}else console.log('ok: '+msg);};
  const done=()=>p.waitForFunction(()=>!document.querySelector('#scen-run').disabled,null,{timeout:240000});
  const setCode=async c=>{await p.fill('#scen-code',c);};
@@ -79,6 +79,17 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
   await p.focus('#cmd-line');await p.keyboard.press('Control+KeyC');await run;const o=await cout();
   ok(/KeyboardInterrupt/.test(o.slice(-400))&&!(await p.evaluate(()=>window.Console.state.busy)),`Ctrl+C σταματά τον βρόχο (${kind})`);};
  await loop('Pyodide');await cmd('a + 1');ok(/>>> a \+ 1\n43/.test(await cout()),'μετά το Ctrl+C οι μεταβλητές μένουν (Pyodide)');
+ // 5.1.8 (ROADMAP §104 step 2, GUIDE §66): a circuit from code in the command line: the echo, «;», the unit, sim, draw() and Ctrl+Z
+ await cmd('V1 = VDC(12)');ok(/\+ V1: Πηγή DC/.test(await cout()),'σύνθεση: VDC(12) γράφει μια γραμμή επιβεβαίωσης (Pyodide)');
+ await cmd('Rx = R("1 kΩ")');await cmd('C1 = C("10 µF");');
+ {const o=await cout();ok(/\+ Rx: Αντίσταση · R = 1 kΩ/.test(o)&&!/\+ C1:/.test(o),'σύνθεση: το id από τη μεταβλητή (Rx), και το «;» κρύβει τη γραμμή');}
+ await cmd('gnd >> V1 >> Rx >> C1 >> gnd');{const o=await cout();ok(/V1\.p — Rx\.a/.test(o)&&!/σε σειρά:/.test(o),'σύνθεση: «>>» σε σειρά, οι συνδέσεις, χωρίς την τιμή της έκφρασης');}
+ await cmd('Rx.R = "10 µF"');ok(/θέλει Ω, όχι µF/.test(await cout()),'σύνθεση: ο έλεγχος της μονάδας');
+ await cmd('round(sim("30 ms").V.C1(0.01), 2)');ok(/\n7\.59(\n|$)/.test(await cout()),'σύνθεση: sim(), η τάση του C1 στα 10 ms (12·(1 − e⁻¹))');
+ {const n0=await p.evaluate(()=>window.PCL.editor.doc.components.length);await cmd('draw()');
+  ok(await p.evaluate(()=>window.PCL.editor.doc.components.map(c=>c.id).join()==='V1,Rx,C1,G1,G2'),'σύνθεση: draw() βάζει το κύκλωμα στην οθόνη');
+  await p.waitForTimeout(600);for(let i=errs.length-1;i>=0;i--)if(/status of 400/.test(errs[i])&&/\/api\/studio_math/.test(errs[i]))errs.splice(i,1);  // the math card: an RC is not one of its converters
+  await p.evaluate(()=>window.PCL.editor.undo());ok(await p.evaluate(n=>window.PCL.editor.doc.components.length===n,n0),'σύνθεση: με Ctrl+Z ξανάρχεται το κύκλωμα πριν από το draw()');}
  await cmd("plot([1, 4, 9], title='τετράγωνα')");ok(await p.$$eval('#cmd-out .cmd-show canvas',x=>x.length)===1,'plot: γράφημα κάτω από την εντολή');
  ok((await p.$$eval('#cmd-ws tbody td:first-child',x=>x.map(e=>e.textContent))).includes('a'),'ο χώρος μεταβλητών έχει το a');
  await cmd("k = p.channels()['keys'][0]");await cmd('scope(k)');ok(/✓ στο scope/.test(await cout()),'scope(): το κανάλι στο scope της σελίδας');

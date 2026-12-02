@@ -5,7 +5,7 @@
 //   in:  {type:'run', code, project, name}
 //   out: {type:'ready'|'out'|'err'|'show'|'progress'|'file'|'done'|'error', ...}
 self.window=self; // tutorials.js registers on window
-importScripts('expr.js','parts.js','stepcheck.js','netlib.js','subcircuit.js','bus.js','units.js','pyrt.js','sparse.js','kernels.js','nn.js','tune.js','inputs.js','mna.js','metrics.js','linemodels.js','tutorials.js','scenario.js');
+importScripts('expr.js','parts.js','stepcheck.js','netlib.js','subcircuit.js','bus.js','units.js','pyrt.js','sparse.js','kernels.js','nn.js','tune.js','inputs.js','mna.js','metrics.js','linemodels.js','tutorials.js','compose.js','scenario.js');
 const VERSION='0.26.4';
 let py=null,booting=null,project=null,lastTick=0;
 const post=(m,tr)=>self.postMessage(m,tr||[]);
@@ -50,6 +50,11 @@ def _show_hook(obj, title=None):
     return obj
 _c._show_hook = _show_hook
 
+def _draw_hook(data, name):     # 5.1.8: draw() of pcl.compose puts the circuit on the screen of the page
+    _h.show(json.dumps({'type': 'circuit', 'project': data, 'name': name}))
+import pcl.compose as _k
+_k._draw_hook = _draw_hook
+
 def _eval_addon(src, inputs, data, name):
     # 3.15: Python of an add-on (or of an outside program through the link): the variables of inputs, pcl, and the circuit
     # on the screen as p; the answer is the variable result (JSON)
@@ -79,7 +84,7 @@ async function boot(){
   if(!py)throw new Error('Δεν φορτώθηκε η Python (Pyodide): '+(last&&last.message||last)+'. Χρειάζεται το τοπικό αντίγραφο (python tools/get_pyodide.py) ή σύνδεση στο internet.');
   PyRT.attach(py,py._base); // the Python blocks of the circuits use the same interpreter
   py.FS.mkdirTree('/pcl_pkg/pcl');
-  for(const f of ['__init__.py','core.py','formats.py','impulse.py','control.py']){const r=await fetch('../pcl/'+f);if(!r.ok)throw new Error('Δεν βρέθηκε το pcl/'+f+': τα σενάρια θέλουν τον server της εφαρμογής (python run.py).');py.FS.writeFile('/pcl_pkg/pcl/'+f,await r.text());}
+  for(const f of ['__init__.py','core.py','formats.py','impulse.py','control.py','compose.py','partlist.py']){const r=await fetch('../pcl/'+f);if(!r.ok)throw new Error('Δεν βρέθηκε το pcl/'+f+': τα σενάρια θέλουν τον server της εφαρμογής (python run.py).');py.FS.writeFile('/pcl_pkg/pcl/'+f,await r.text());}
   py.runPython("import sys; sys.path.insert(0, '/pcl_pkg')");
   py.registerJsModule('pcl_host',{
    call:s=>{lastTick=0;return Scenario.json(Scenario.handle(JSON.parse(s),{tick:f=>{const n=Date.now();if(n-lastTick>200){lastTick=n;post({type:'tick',f});}}}));},

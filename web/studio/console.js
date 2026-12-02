@@ -96,7 +96,8 @@
   if(r.error)out(r.error,'cmd-err');
   if(r.whos)whos(r.whos);
   const o=$('#cmd-out');o.scrollTop=o.scrollHeight;$('#cmd-line').focus();}
- function page(a){if(a.op==='clc')clc();else if(a.op==='scope'){const res=C.ctx.scope(a.keys||[]);if(res)out(res,res.startsWith('✓')?'note':'cmd-err');}}
+ function page(a){if(a.op==='clc')clc();else if(a.op==='scope'){const res=C.ctx.scope(a.keys||[]);if(res)out(res,res.startsWith('✓')?'note':'cmd-err');}
+  else if(a.op==='circuit'){C.ctx.circuit?.(a.project,a.name);out('✓ Το κύκλωμα στην οθόνη (Ctrl+Z για το προηγούμενο).','note');}} // 5.1.8: draw() of pcl.compose
  function remember(code){if(C.hist[C.hist.length-1]!==code)C.hist.push(code);if(C.hist.length>HMAX)C.hist.splice(0,C.hist.length-HMAX);store.set(HKEY,JSON.stringify(C.hist));}
 
  async function interrupt(){if(!C.busy)return;state('διακοπή…','busy');
@@ -139,6 +140,8 @@
   if(!hist.length)return '';const uses=n=>hist.some(h=>new RegExp('\\b'+n+'\\b').test(h)),c=C.ctx;
   const head=['# Από τη γραμμή εντολών της εφαρμογής ('+new Date().toISOString().slice(0,16).replace('T',' ')+')','import pcl','from pcl.console import *        # plot, scope, whos, clear, save, load, help, run, clc',
    "if 'p' not in globals():","    p = pcl.current()            # στα «Σενάρια» το κύκλωμα της οθόνης· αλλού: pcl.use(pcl.load('…')) πρώτα"];
+  // 5.1.8: circuits from code (pcl.compose, GUIDE §66), before the commands of the console so that its plot stays
+  if(['gnd','sim','draw','circuit','describe','parts'].some(uses)||hist.some(h=>/(^|[^.\w])[A-Z][A-Z0-9]*\(/.test(h)))head.splice(2,0,'from pcl.compose import *        # R(…), VDC(…), gnd, >>, sim, draw (GUIDE §66)');
   if(uses('np'))head.push('import numpy as np');
   if(uses('sel'))head.push('sel = '+JSON.stringify(c.sel()||[]));
   if(uses('net')&&c.net())head.push('import json, pcl.study','net = pcl.study.network_of(json.loads('+JSON.stringify(JSON.stringify(c.net()))+'))   # το δίκτυο της μελέτης του διαγράμματος, με τις αλλαγές του');
